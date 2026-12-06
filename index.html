@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>មគ្គុទ្ទេសក៍ទន្ទេញ រូបវិទ្យា ថ្នាក់ទី១១ — ជំពូកទី៤ មេរៀនទី១ (ទំព័រ ៥–១៩)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-khmer: 'Noto Sans Khmer', 'Battambang', system-ui, -apple-system, sans-serif;
+      --font-display: 'Moul', 'Noto Sans Khmer', serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: var(--font-khmer);
+      background: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.85;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-moul { font-family: var(--font-display); }
+
+    /* Stacked horizontal fraction bar — zero inline slashes */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.06em;
+      letter-spacing: 0.01em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.25;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+    .frac .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 6px 2px 6px;
+      text-align: center;
+      width: 100%;
+    }
+    .frac .den {
+      padding: 2px 6px 0 6px;
+      text-align: center;
+      width: 100%;
+    }
+    .vec {
+      display: inline-block;
+      position: relative;
+      font-style: italic;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+    .vec::before {
+      content: "→";
+      position: absolute;
+      top: -0.62em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.68em;
+      font-style: normal;
+      font-weight: 700;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.6px solid currentColor;
+      padding: 1px 4px 0 3px;
+      display: inline-block;
+    }
+
+    /* Color-coded boxes */
+    .box-theory { background: #eff6ff; border-left: 5px solid #2563eb; }
+    .box-formula { background: #f5f3ff; border-left: 5px solid #7c3aed; }
+    .box-explain { background: #f0fdfa; border-left: 5px solid #0d9488; }
+    .box-answer { background: #ecfdf5; border: 2px solid #059669; }
+    .box-hard { background: #fef2f2; border-left: 5px solid #dc2626; }
+    .box-tip { background: #fffbeb; border-left: 5px solid #d97706; }
+    .box-fact {
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+      border-left: 5px solid #4f46e5;
+      border-top: 1px solid #c7d2fe;
+      border-right: 1px solid #c7d2fe;
+      border-bottom: 1px solid #c7d2fe;
+    }
+
+    /* All-device responsiveness & touch ergonomics */
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    button {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 40px;
+    }
+    svg { max-width: 100%; height: auto; display: block; }
+    .formula-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+    @media (max-width: 480px) {
+      .flashcard-inner { min-height: 290px !important; }
+      .flashcard-face { padding: 1.15rem !important; }
+      .math { font-size: 0.98em; }
+    }
+    @media (min-width: 1280px) {
+      main { max-width: 68rem !important; }
+    }
+
+    /* 3D Flashcard */
+    .flashcard-wrap { perspective: 1200px; }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flashcard-back { transform: rotateY(180deg); }
+
+    /* Smooth tab panel */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Print friendly */
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      .tab-panel { display: block !important; }
+      .sol-body { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-blue-900 via-indigo-900 to-violet-900 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-blue-200 mb-2">
+        <span class="bg-white/15 px-3 py-1 rounded-full font-semibold">វិទ្យាល័យអង្គរ • រូបវិទ្យា ថ្នាក់ទី១១</span>
+        <span class="bg-amber-400/20 text-amber-200 border border-amber-300/30 px-3 py-1 rounded-full font-semibold">ទំព័រ ៥ ដល់ ទំព័រ ១៩</span>
+      </div>
+      <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug mt-1">
+        ជំពូកទី៤៖ អគ្គិសនី — មេរៀនទី១៖ បន្ទុកអគ្គិសនី និងដែនអគ្គិសនី
+      </h1>
+      <p class="text-blue-100 text-sm sm:text-base mt-2">
+        មគ្គុទ្ទេសក៍ទន្ទេញពេញលេញ៖ សង្ខេបមេរៀន ៦ ផ្នែក • តារាងរូបមន្ត • កាតទន្ទេញ • លំហាត់ទាំង ១៦ (រួមទាំងលំហាត់កម្រិតខ្ពស់) • ដំណោះស្រាយលម្អិតគ្មានកាត់
+      </p>
+
+      <!-- Color Legend -->
+      <div class="flex flex-wrap gap-2 mt-4 text-xs">
+        <span class="px-2.5 py-1 rounded-md bg-blue-500/30 border border-blue-300/40">🔵 សង្ខេបមេរៀន</span>
+        <span class="px-2.5 py-1 rounded-md bg-purple-500/30 border border-purple-300/40">🟣 រូបមន្ត & ថេរ</span>
+        <span class="px-2.5 py-1 rounded-md bg-amber-500/30 border border-amber-300/40">🟠 លំហាត់ធម្មតា</span>
+        <span class="px-2.5 py-1 rounded-md bg-rose-500/35 border border-rose-300/50">🔴 លំហាត់កម្រិតខ្ពស់</span>
+        <span class="px-2.5 py-1 rounded-md bg-teal-500/30 border border-teal-300/40">🟢 ពន្យល់លម្អិត & ចម្លើយ</span>
+        <span class="px-2.5 py-1 rounded-md bg-indigo-400/30 border border-indigo-200/50">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍</span>
+      </div>
+
+      <!-- All-device font size adjuster -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-white/15 text-xs">
+        <span class="text-blue-200">📱 💻 ប្រើបានគ្រប់ឧបករណ៍ (ទូរស័ព្ទ • iPad/Tablet • កុំព្យូទ័រ)</span>
+        <div class="flex items-center gap-1.5">
+          <span class="text-blue-200 mr-1">ទំហំអក្សរ៖</span>
+          <button type="button" id="font-sm" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold min-h-0">A−</button>
+          <button type="button" id="font-md" class="px-2.5 py-1 rounded-lg bg-white text-indigo-900 font-bold min-h-0">A</button>
+          <button type="button" id="font-lg" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold min-h-0">A+</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-2 sm:px-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 py-2">
+        <button data-tab="tab-theory" class="nav-tab active px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-blue-600 text-white shadow-sm">
+          📘 មេរៀនសង្ខេប (៦ ផ្នែក)
+        </button>
+        <button data-tab="tab-facts" class="nav-tab px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          💡 ការពិតអស្ចារ្យ (១២)
+        </button>
+        <button data-tab="tab-memo" class="nav-tab px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          🧠 តារាងរូបមន្ត & កាតទន្ទេញ
+        </button>
+        <button data-tab="tab-exercises" class="nav-tab px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          📝 លំហាត់ទាំង ១៦ (ទំព័រ ៧–១៩)
+        </button>
+        <button data-tab="tab-hard" class="nav-tab col-span-2 sm:col-span-2 lg:col-span-1 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200">
+          🔥 លំហាត់ពិបាក & តេស្តខ្លួនឯង
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-5 pt-6 space-y-6">
+
+    <!-- ==================== TAB 1: THEORY (PAGES 6–19) ==================== -->
+    <section id="tab-theory" class="tab-panel active space-y-6">
+
+      <!-- Section 1 (Page 6) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">១. បន្ទុកអគ្គិសនី អេឡិចត្រុង និងប្រូតុង</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ៦</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="box-theory p-4 rounded-xl">
+            <h3 class="font-bold text-blue-900 mb-1">១.១. រំលឹកពីអគ្គិសនីកម្ម</h3>
+            <ul class="list-disc pl-5 space-y-1 text-slate-800 text-sm sm:text-base">
+              <li><strong>អគ្គិសនីកម្ម</strong> គឺជាអំពើដែលធ្វើឲ្យអង្គធាតុ <strong>លើស</strong> ឬ <strong>ខ្វះ</strong> អេឡិចត្រុង។</li>
+              <li>មាន <strong>៣ ប្រភេទ</strong>៖ អគ្គិសនីកម្មដោយ<strong>កកិត</strong>, អគ្គិសនីកម្មដោយ<strong>ប៉ះ</strong>, និងអគ្គិសនីកម្មដោយ<strong>ឥទ្ធិពល</strong>។</li>
+            </ul>
+          </div>
+
+          <div class="box-theory p-4 rounded-xl">
+            <h3 class="font-bold text-blue-900 mb-1">១.២. បន្ទុកអគ្គិសនី</h3>
+            <ul class="list-disc pl-5 space-y-1 text-slate-800 text-sm sm:text-base">
+              <li><strong>ប្រភេទទាំងពីរ៖</strong>
+                <span class="text-rose-700 font-bold">បន្ទុកវិជ្ជមាន (+)</span> កើតនៅចុងចង្កឹះកែវខាត់នឹងសំពត់សូត្រ និង
+                <span class="text-blue-700 font-bold">បន្ទុកអវិជ្ជមាន (−)</span> កើតនៅចុងចង្កឹះអេបូនីតខាត់នឹងសំពត់ឡែន ឬរោមសត្វ។
+              </li>
+              <li><strong>អំពើនៃបន្ទុកអគ្គិសនី៖</strong> បន្ទុកដូចគ្នា <strong>ច្រានគ្នាចេញ</strong> (+ នឹង +, − នឹង −) • បន្ទុកផ្ទុយគ្នា <strong>ទាញគ្នាចូល</strong> (+ នឹង −)។</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4">
+              <div class="font-bold text-sky-900 text-base mb-1">អេឡិចត្រុង (<span class="math">e<sup>−</sup></span>)</div>
+              <p class="text-sm sm:text-base">ម៉ាស៖ <span class="math font-bold">m<sub>e</sub> = 9.11 × 10<sup>−31</sup> kg</span></p>
+              <p class="text-sm sm:text-base">បន្ទុក៖ <span class="math font-bold text-blue-700">q<sub>e</sub> = −e = −1.6 × 10<sup>−19</sup> C</span></p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <div class="font-bold text-amber-900 text-base mb-1">ប្រូតុង (<span class="math">p<sup>+</sup></span>)</div>
+              <p class="text-sm sm:text-base">ម៉ាស៖ <span class="math font-bold">m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg</span></p>
+              <p class="text-sm sm:text-base">បន្ទុក៖ <span class="math font-bold text-rose-700">q<sub>p</sub> = +e = +1.6 × 10<sup>−19</sup> C</span></p>
+            </div>
+          </div>
+
+          <div class="box-formula p-4 rounded-xl space-y-2 text-sm sm:text-base">
+            <div class="font-bold text-purple-900">រូបមន្តសំខាន់ៗផ្នែកទី១៖</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="bg-white p-3 rounded-lg border border-purple-200">
+                បន្ទុកណ្វៃយ៉ូអាតូម៖ <span class="math font-bold text-purple-800">Q = Z · e</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-purple-200">
+                បន្ទុកអ៊ីយ៉ុង / អង្គធាតុ៖ <span class="math font-bold text-purple-800">q = ± n · |e|</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-purple-200">
+                ខ្វះអេឡិចត្រុង → បន្ទុកវិជ្ជមាន៖ <span class="math font-bold text-rose-700">q = +n|e|</span>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-purple-200">
+                លើសអេឡិចត្រុង → បន្ទុកអវិជ្ជមាន៖ <span class="math font-bold text-blue-700">q = −n|e|</span>
+              </div>
+            </div>
+            <div class="bg-white p-3 rounded-lg border border-purple-200">
+              ស្វ៊ែរលោហៈពីរប៉ុនគ្នាប៉ះគ្នា រួចដកចេញ៖
+              <span class="math font-bold text-purple-800">
+                q' = <span class="frac"><span class="num">q<sub>1</sub> + q<sub>2</sub></span><span class="den">2</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div class="box-tip p-4 rounded-xl text-sm sm:text-base">
+            <strong>គន្លឹះចងចាំអាតូមណឺត៖</strong> អាតូមណឺតមានចំនួន <strong>ប្រូតុង = អេឡិចត្រុង</strong>។ ដាច់អេឡិចត្រុងចេញ → ប្រូតុងច្រើនជាង → <strong>បន្ទុក (+)</strong>។ ចាប់យកអេឡិចត្រុង → អេឡិចត្រុងច្រើនជាង → <strong>បន្ទុក (−)</strong>។
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — បន្ទុកអគ្គិសនី)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>ហេតុអ្វីមានតែអេឡិចត្រុងផ្លាស់ទី?</strong> ប្រូតុងធ្ងន់ជាងអេឡិចត្រុងប្រហែល <strong>១ ៨៣៦ ដង</strong> ហើយនៅជាប់ក្នុងណ្វៃយ៉ូ ឯអេឡិចត្រុងស្រាលខ្លាំង និងវិលនៅស្រទាប់ក្រៅ ទើបវាងាយដាច់ចេញ ឬផ្លាស់ទីពេលកកិត។</li>
+              <li><strong>ផ្លេកបន្ទោរក្នុងធម្មជាតិ៖</strong> ផ្លេកបន្ទោរកើតឡើងពី<strong>អគ្គិសនីកម្មដោយកកិត</strong>រវាងគ្រាប់ទឹកកកក្នុងពពក ដែលផ្ទេរបន្ទុករាប់សិបគូឡុំក្នុងមួយប៉ប្រិចភ្នែក!</li>
+              <li><strong>ឆក់ដៃពេលប៉ះដៃទ្វារ៖</strong> ពេលដើរលើកម្រាលព្រំ ស្បែកជើងកកិតបង្កើតបន្ទុកលើខ្លួនយើង រួចវាឆ្លងចេញភ្លាមៗពេលប៉ះលោហៈ។</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 2 (Page 9) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">២. ច្បាប់គូឡុំ (Coulomb's Law)</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ៩</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4">
+          <div class="box-theory p-4 rounded-xl text-sm sm:text-base">
+            <h3 class="font-bold text-blue-900 mb-1">ពំនោលច្បាប់គូឡុំ (ត្រូវទន្ទេញឲ្យច្បាស់)៖</h3>
+            <p class="text-slate-800">
+              «តម្លៃនៃកម្លាំងអគ្គិសនីដែលមានអំពើរវាងចំណុចបន្ទុកអគ្គិសនីពីរ <span class="math font-bold">q<sub>A</sub></span> និង <span class="math font-bold">q<sub>B</sub></span> ស្ថិតនៅចម្ងាយ <span class="math font-bold">r</span> ពីគ្នា <strong>ច្រាសសមាមាត្រនឹងការ៉េនៃចម្ងាយ</strong>ដែលឃ្លាតពីគ្នា ហើយ<strong>សមាមាត្រនឹងតម្លៃដាច់ខាតនៃផលគុណបន្ទុកអគ្គិសនី</strong> <span class="math font-bold">q<sub>A</sub></span> និង <span class="math font-bold">q<sub>B</sub></span>»។
+            </p>
+          </div>
+
+          <div class="box-formula p-4 rounded-xl space-y-3 text-sm sm:text-base">
+            <div class="bg-white p-3.5 rounded-xl border border-purple-200">
+              <div class="text-xs font-bold text-purple-600 mb-1">ក្នុងមជ្ឈដ្ឋានឌីអេឡិចទ្រិច (ពែមីទីវីតេធៀប ε<sub>r</sub>)៖</div>
+              <div class="math text-lg font-bold text-purple-900">
+                F = <span class="frac"><span class="num">1</span><span class="den">4πε<sub>0</sub>ε<sub>r</sub></span></span> · <span class="frac"><span class="num">|q<sub>1</sub> · q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span>
+                = 9 × 10<sup>9</sup> · <span class="frac"><span class="num">1</span><span class="den">ε<sub>r</sub></span></span> · <span class="frac"><span class="num">|q<sub>1</sub> · q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span>
+              </div>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-purple-200">
+              <div class="text-xs font-bold text-purple-600 mb-1">ក្នុងខ្យល់ ឬសុញ្ញាកាស (ε<sub>r</sub> = 1)៖</div>
+              <div class="math text-lg font-bold text-purple-900">
+                F = k · <span class="frac"><span class="num">|q<sub>1</sub> · q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span>
+                = 9 × 10<sup>9</sup> · <span class="frac"><span class="num">|q<sub>1</sub> · q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span>
+              </div>
+            </div>
+            <ul class="list-disc pl-5 text-slate-700 space-y-1">
+              <li><span class="math font-bold">F</span>៖ កម្លាំងអគ្គិសនី ឬកម្លាំងគូឡុំ ឬកម្លាំងអេឡិចត្រូស្តាទិច គិតជាញូតុន (<span class="math">N</span>)</li>
+              <li><span class="math font-bold">q<sub>1</sub>, q<sub>2</sub></span>៖ បន្ទុកអគ្គិសនី គិតជាគូឡុំ (<span class="math">C</span>)</li>
+              <li><span class="math font-bold">r</span>៖ ចម្ងាយរវាងបន្ទុកទាំងពីរ គិតជាម៉ែត្រ (<span class="math">m</span>)</li>
+              <li><span class="math font-bold">k = 9 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup></span> • <span class="math font-bold">ε<sub>0</sub></span>៖ ថេរឌីអេឡិចទ្រិចសុញ្ញាកាស • <span class="math font-bold">ε<sub>r</sub></span>៖ ថេរឌីអេឡិចទ្រិចធៀប</li>
+            </ul>
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — ច្បាប់គូឡុំ)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>១ គូឡុំ (1 C) ធំប៉ុណ្ណា?</strong> បើដាក់បន្ទុក <span class="math font-bold">1 C</span> ពីរនៅចម្ងាយ <span class="math font-bold">1 m</span> ពីគ្នា វាច្រានគ្នាដោយកម្លាំង <span class="math font-bold">9 × 10<sup>9</sup> N</span> (ស្មើនឹងទម្ងន់រថយន្តប្រហែល <strong>៩ សែនគ្រឿង</strong>)! ហេតុនេះទើបក្នុងលំហាត់គេច្រើនប្រើ <span class="math">μC</span> ឬ <span class="math">nC</span>។</li>
+              <li><strong>ខ្លាំងជាងទំនាញផែនដីរាប់លានលានដង៖</strong> ក្នុងអាតូមអ៊ីដ្រូសែន កម្លាំងគូឡុំរវាងប្រូតុង និងអេឡិចត្រុង ខ្លាំងជាងកម្លាំងទំនាញសកលប្រហែល <span class="math font-bold">2.3 × 10<sup>39</sup></span> ដង!</li>
+              <li><strong>តួនាទីឌីអេឡិចទ្រិច (ε<sub>r</sub>)៖</strong> ដាក់បន្ទុកក្នុងប្រេងកាត (<span class="math">ε<sub>r</sub> = 2</span>) ធ្វើឲ្យកម្លាំងគូឡុំថយចុះ <strong>២ ដង</strong> ឯក្នុងទឹកសុទ្ធ (<span class="math">ε<sub>r</sub> ≈ 81</span>) កម្លាំងថយចុះដល់ <strong>៨១ ដង</strong> (ហេតុនេះទើបអំបិលងាយរលាយក្នុងទឹក)។</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 3 (Page 11) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">៣. ផលបូកវ៉ិចទ័រកម្លាំង (<span class="vec">F</span> = <span class="vec">F</span><sub>1</sub> + <span class="vec">F</span><sub>2</sub>)</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ១១</span>
+        </div>
+        <div class="p-4 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <div class="font-bold text-emerald-900">① ទិសដៅដូចគ្នា (<span class="math">θ = 0°</span>)</div>
+              <div class="math text-lg font-bold text-emerald-800 mt-1">F = F<sub>1</sub> + F<sub>2</sub></div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <div class="font-bold text-amber-900">② ទិសដៅផ្ទុយគ្នា (<span class="math">θ = 180°</span>)</div>
+              <div class="math text-lg font-bold text-amber-800 mt-1">F = |F<sub>1</sub> − F<sub>2</sub>|</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div class="font-bold text-blue-900">③ ទិសដៅកែងគ្នា (<span class="math">θ = 90°</span>)</div>
+              <div class="math text-lg font-bold text-blue-800 mt-1">F = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup></span></span></div>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+              <div class="font-bold text-purple-900">④ បង្កើតបានមុំ <span class="math">θ</span></div>
+              <div class="math text-lg font-bold text-purple-800 mt-1">F = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">F<sub>1</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cosθ + F<sub>2</sub><sup>2</sup></span></span></div>
+            </div>
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5 mt-4">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — ផលបូកវ៉ិចទ័រកម្លាំង)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>គោលការណ៍ត្រួតស៊ីគ្នា (Superposition)៖</strong> កម្លាំងរវាងបន្ទុក <span class="math">q<sub>1</sub></span> និង <span class="math">q<sub>2</sub></span> <strong>មិនប្រែប្រួលទេ</strong> ទោះមានបន្ទុកទី ៣ ឬទី ៤ មកនៅក្បែរក៏ដោយ — គេគ្រាន់តែបូកវ៉ិចទ័រកម្លាំងនីមួយៗបញ្ចូលគ្នា។</li>
+              <li><strong>មុំពិសេសដែលឧស្សាហ៍ចេញប្រឡង៖</strong> បើ <span class="math">F<sub>1</sub> = F<sub>2</sub></span> នោះ៖ មុំ <span class="math">60° ⇒ F = F<sub>1</sub>√3</span> • មុំ <span class="math">90° ⇒ F = F<sub>1</sub>√2</span> • មុំ <span class="math">120° ⇒ F = F<sub>1</sub></span> (ស្មើដើមបេះបិទ)!</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 4 (Pages 15–17) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">៤. ដែនអគ្គិសនី (Electric Field)</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ១៥–១៧</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-5 text-sm sm:text-base">
+          <!-- 4a -->
+          <div class="box-theory p-4 rounded-xl space-y-2">
+            <h3 class="font-bold text-blue-900">ក. និយមន័យ (ទំព័រ ១៥)</h3>
+            <p><strong>ដែនអគ្គិសនី</strong> គឺជាមជ្ឈដ្ឋានដែលបន្ទុកអគ្គិសនីអាចរងនូវកម្លាំងអគ្គិសនី។</p>
+            <div class="flex flex-wrap gap-3 items-center pt-1">
+              <span class="bg-white px-3.5 py-2 rounded-lg border border-blue-200 math font-bold text-blue-900">
+                <span class="vec">E</span> = <span class="frac"><span class="num"><span class="vec">F</span></span><span class="den">q</span></span>
+              </span>
+              <span class="bg-white px-3.5 py-2 rounded-lg border border-blue-200 math font-bold text-blue-900">
+                E = <span class="frac"><span class="num">F</span><span class="den">|q|</span></span> ⇔ F = |q| · E
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <div class="bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 font-semibold text-rose-800">
+                បើ <span class="math">q &gt; 0</span> នោះ <span class="vec">F</span> មានទិសដៅ<strong>ដូច</strong> <span class="vec">E</span> (<span class="math">↑↑</span>)
+              </div>
+              <div class="bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 font-semibold text-sky-800">
+                បើ <span class="math">q &lt; 0</span> នោះ <span class="vec">F</span> មានទិសដៅ<strong>ផ្ទុយ</strong>ពី <span class="vec">E</span> (<span class="math">↑↓</span>)
+              </div>
+            </div>
+          </div>
+
+          <!-- 4b -->
+          <div class="box-formula p-4 rounded-xl space-y-3">
+            <h3 class="font-bold text-purple-900">ខ. ដែនអគ្គិសនីបង្កើតដោយចំណុចបន្ទុក (ទំព័រ ១៦)</h3>
+            <div class="bg-white p-3.5 rounded-xl border border-purple-200 math text-lg font-bold text-purple-900">
+              E = k · <span class="frac"><span class="num">|q|</span><span class="den">r<sup>2</sup></span></span>
+              = 9 × 10<sup>9</sup> · <span class="frac"><span class="num">1</span><span class="den">ε<sub>r</sub></span></span> · <span class="frac"><span class="num">|q|</span><span class="den">r<sup>2</sup></span></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="space-y-2">
+                <div class="bg-rose-50 border border-rose-200 rounded-lg p-3 text-rose-900 font-semibold">
+                  • បើ <span class="math">q &gt; 0</span> នោះ <span class="vec">E</span> <strong>ចាកផ្ចិត</strong> (ចេញពីបន្ទុក +)
+                </div>
+                <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-sky-900 font-semibold">
+                  • បើ <span class="math">q &lt; 0</span> នោះ <span class="vec">E</span> <strong>ចូលផ្ចិត</strong> (ចូលទៅរកបន្ទុក −)
+                </div>
+              </div>
+              <!-- SVG diagram: +q outward, -q inward -->
+              <svg viewBox="0 0 300 115" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-purple-200 p-1">
+                <defs>
+                  <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+                  </marker>
+                  <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/>
+                  </marker>
+                </defs>
+                <!-- +q -->
+                <circle cx="75" cy="52" r="14" fill="#ef4444"/>
+                <text x="75" y="57" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">+</text>
+                <line x1="75" y1="34" x2="75" y2="12" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+                <line x1="75" y1="70" x2="75" y2="92" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+                <line x1="57" y1="52" x2="35" y2="52" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+                <line x1="93" y1="52" x2="115" y2="52" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+                <text x="75" y="109" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">q &gt; 0 (ចាកផ្ចិត)</text>
+                <!-- -q -->
+                <circle cx="225" cy="52" r="14" fill="#2563eb"/>
+                <text x="225" y="57" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">−</text>
+                <line x1="225" y1="12" x2="225" y2="33" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+                <line x1="225" y1="92" x2="225" y2="71" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+                <line x1="185" y1="52" x2="206" y2="52" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+                <line x1="265" y1="52" x2="244" y2="52" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+                <text x="225" y="109" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">q &lt; 0 (ចូលផ្ចិត)</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- 4c -->
+          <div class="box-explain p-4 rounded-xl space-y-3">
+            <h3 class="font-bold text-teal-900">គ. ដែនអគ្គិសនីនៅចន្លោះបន្ទះលោហៈស្របគ្នាពីរ (ទំព័រ ១៧)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <ul class="list-disc pl-5 space-y-1 text-slate-800">
+                <li>បង្កើតបានជា<strong>ដែនអគ្គិសនីឯកសណ្ឋាន</strong>។</li>
+                <li><strong>ទិស៖</strong> ជាបន្ទាត់ស្របៗគ្នា ហើយកែងនឹងបន្ទះលោហៈទាំងពីរ។</li>
+                <li><strong>ទិសដៅ៖</strong> ពីបន្ទះបន្ទុក<strong>វិជ្ជមាន (+)</strong> ទៅបន្ទះបន្ទុក<strong>អវិជ្ជមាន (−)</strong>។</li>
+                <li><strong>អាំងតង់ស៊ីតេ៖</strong>
+                  <span class="math font-bold text-teal-900 text-lg">
+                    E = <span class="frac"><span class="num">V</span><span class="den">d</span></span>
+                  </span>
+                  (<span class="math">V</span> គិតជា <span class="math">V</span>, <span class="math">d</span> គិតជា <span class="math">m</span>, <span class="math">E</span> គិតជា <span class="math">V/m</span> ឬ <span class="math">N/C</span>)។
+                </li>
+              </ul>
+              <!-- SVG parallel plates -->
+              <svg viewBox="0 0 260 120" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-teal-200 p-1">
+                <defs>
+                  <marker id="arrTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+                  </marker>
+                </defs>
+                <rect x="30" y="14" width="18" height="86" rx="4" fill="#ef4444"/>
+                <text x="39" y="34" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">+</text>
+                <text x="39" y="56" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">+</text>
+                <text x="39" y="78" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">+</text>
+                <text x="39" y="95" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">+</text>
+
+                <rect x="212" y="14" width="18" height="86" rx="4" fill="#2563eb"/>
+                <text x="221" y="34" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">−</text>
+                <text x="221" y="56" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">−</text>
+                <text x="221" y="78" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">−</text>
+                <text x="221" y="95" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">−</text>
+
+                <line x1="56" y1="30" x2="202" y2="30" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+                <line x1="56" y1="50" x2="202" y2="50" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+                <line x1="56" y1="70" x2="202" y2="70" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+                <line x1="56" y1="90" x2="202" y2="90" stroke="#0d9488" stroke-width="2" marker-end="url(#arrTeal)"/>
+                <text x="130" y="114" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="bold">← ចម្ងាយ d → (E = V / d)</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — ដែនអគ្គិសនី)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>ដែនអគ្គិសនីមានស្រាប់ទោះគ្មានបន្ទុកសាក៖</strong> ដែន <span class="vec">E</span> មិនអាស្រ័យលើបន្ទុកសាក <span class="math">q'</span> ទេ វាអាស្រ័យតែលើ<strong>បន្ទុកមេ</strong> និងចម្ងាយប៉ុណ្ណោះ (ដូចក្លិនក្រអូបដែលមានស្រាប់ជុំវិញផ្កា)។</li>
+              <li><strong>ព្រំដែនផ្កាភ្លើងក្នុងខ្យល់៖</strong> ពេលដែនអគ្គិសនីក្នុងខ្យល់កើនដល់ប្រហែល <span class="math font-bold">3 × 10<sup>6</sup> V/m</span> ខ្យល់នឹងបែកអ៊ីយ៉ុងក្លាយជាអង្គធាតុចម្លង បង្កើតជា<strong>ផ្កាភ្លើងអគ្គិសនី</strong>!</li>
+              <li><strong>អនុវត្តន៍ប្រចាំថ្ងៃ៖</strong> អេក្រង់ប៉ះទូរស័ព្ទ (Touchscreen), ម៉ាស៊ីនព្រីនឡាស៊ែរ, ម៉ាស៊ីនថតចម្លង, និងម៉ាស៊ីនចម្រោះធូលីអគ្គិសនី សុទ្ធតែដំណើរការដោយដែនអគ្គិសនី។</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 5 (Page 18) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">៥. ផលបូកវ៉ិចទ័រដែនអគ្គិសនី (<span class="vec">E</span> = <span class="vec">E</span><sub>1</sub> + <span class="vec">E</span><sub>2</sub>)</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ១៨</span>
+        </div>
+        <div class="p-4 sm:p-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <div class="font-bold text-emerald-900">① ទិសដៅដូចគ្នា (<span class="math">θ = 0°</span>)</div>
+              <div class="math text-lg font-bold text-emerald-800 mt-1">E = E<sub>1</sub> + E<sub>2</sub></div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <div class="font-bold text-amber-900">② ទិសដៅផ្ទុយគ្នា (<span class="math">θ = 180°</span>)</div>
+              <div class="math text-lg font-bold text-amber-800 mt-1">E = |E<sub>1</sub> − E<sub>2</sub>|</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div class="font-bold text-blue-900">③ ទិសដៅកែងគ្នា (<span class="math">θ = 90°</span>)</div>
+              <div class="math text-lg font-bold text-blue-800 mt-1">E = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">E<sub>1</sub><sup>2</sup> + E<sub>2</sub><sup>2</sup></span></span></div>
+            </div>
+            <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+              <div class="font-bold text-purple-900">④ បង្កើតបានមុំ <span class="math">θ</span></div>
+              <div class="math text-lg font-bold text-purple-800 mt-1">E = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">E<sub>1</sub><sup>2</sup> + 2E<sub>1</sub>E<sub>2</sub>cosθ + E<sub>2</sub><sup>2</sup></span></span></div>
+            </div>
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5 mt-4">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — ដែនផ្គួប & ស៊ីមេទ្រី)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>អាថ៌កំបាំងស៊ីមេទ្រី (E = 0)៖</strong> ត្រង់ផ្ចិតនៃត្រីកោណសម័ង្ស ឬការ៉េ ដែលដាក់បន្ទុកស្មើគ្នានៅគ្រប់កំពូល ដែនអគ្គិសនីផ្គួបស្មើ <strong>សូន្យ (E = 0)</strong> ជានិច្ច ព្រោះវ៉ិចទ័រទាំងអស់ទប់លំនឹងគ្នាអស់!</li>
+              <li><strong>ទ្រុងហ្វារ៉ាដេយ (Faraday Cage)៖</strong> នៅខាងក្នុងតួរថយន្ត ឬយន្តហោះលោហៈ ដែនអគ្គិសនីសរុបស្មើ <strong>០</strong> ទើបអ្នកនៅខាងក្នុងរថយន្តមានសុវត្ថិភាពពេលមានរន្ទះបាញ់។</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Section 6 (Page 19) -->
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-blue-700 text-white px-5 py-3.5 flex items-center justify-between">
+          <h2 class="text-base sm:text-lg font-bold">៦. អេឡិចត្រូទស្សន៍ (Electroscope)</h2>
+          <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ទំព័រ ១៩</span>
+        </div>
+        <div class="p-4 sm:p-6 space-y-4 text-sm sm:text-base">
+          <div class="box-theory p-4 rounded-xl">
+            <p>
+              ដើម្បីសង្កេតអំពីបន្ទុកទាំងពីរប្រភេទ គេប្រើឧបករណ៍ឈ្មោះថា <strong>អេឡិចត្រូទស្សន៍</strong> ដែលប្រើ<strong>សន្លឹកមាស</strong> ឬសន្លឹកលោហៈផ្សេងទៀតដូចជា<strong>សន្លឹកអាលុយមីញ៉ូម</strong>។ ពេលសន្លឹកទាំងពីរផ្ទុកបន្ទុកដូចគ្នា វានឹង<strong>ញែកចេញពីគ្នា</strong>។
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="font-bold text-blue-700 mb-1">ដំណាក់កាល (a)</div>
+              ដាក់ចង្កឹះផ្ទុកបន្ទុក (−) ជិតក្បាលអេឡិចត្រូទស្សន៍ → សន្លឹកផ្ទុកបន្ទុក (−) ដោយឥទ្ធិពល ហើយញែកចេញ។
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="font-bold text-blue-700 mb-1">ដំណាក់កាល (b)</div>
+              យកដៃប៉ះក្បាលអេឡិចត្រូទស្សន៍ (តភ្ជាប់ដី) → អេឡិចត្រុងត្រូវបានច្រានចុះទៅដី។
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="font-bold text-blue-700 mb-1">ដំណាក់កាល (c)</div>
+              ដកដៃចេញជាមុនសិន → អេឡិចត្រូទស្សន៍ខ្វះអេឡិចត្រុង។
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="font-bold text-blue-700 mb-1">ដំណាក់កាល (d)</div>
+              ដកចង្កឹះ (−) ចេញ → អេឡិចត្រូទស្សន៍ផ្ទុកបន្ទុកវិជ្ជមាន (+) ពេញទាំងអស់ ហើយសន្លឹកញែកចេញ។
+            </div>
+          </div>
+
+          <div class="box-fact p-4 rounded-xl text-sm sm:text-base space-y-1.5">
+            <div class="font-extrabold text-indigo-900">💡 ការពិតគួរឲ្យចាប់អារម្មណ៍ (Facts — អេឡិចត្រូទស្សន៍)</div>
+            <ul class="list-disc pl-5 text-slate-800 space-y-1">
+              <li><strong>ហេតុអ្វីប្រើសន្លឹកមាស?</strong> មាសអាចដំឲ្យស្តើងបំផុត (ស្តើងជាងសក់មនុស្សរាប់រយដង) ធ្វើឲ្យវាស្រាលខ្លាំង និងឆាប់ញែកចេញសូម្បីតែមានបន្ទុកតិចតួចបំផុត។</li>
+              <li><strong>ការរកឃើញវិទ្យាសាស្ត្រ៖</strong> នៅឆ្នាំ ១៩១២ អ្នកវិទ្យាសាស្ត្រ Victor Hess បានយកអេឡិចត្រូទស្សន៍ឡើងបាឡុងខ្យល់ក្តៅ ហើយរកឃើញ<strong>កាំរស្មីកូស្មិក (Cosmic Rays)</strong> ពីអវកាស ដែលធ្វើឲ្យលោកទទួលបានពានរង្វាន់ណូបែលរូបវិទ្យា!</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: FORMULAS & FLASHCARDS ==================== -->
+    <section id="tab-memo" class="tab-panel space-y-6">
+
+      <!-- Interactive Flashcards -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-purple-900">🧠 កាតទន្ទេញអន្តរកម្ម (Flashcards)</h2>
+            <p class="text-xs sm:text-sm text-slate-600">ចុចលើកាតដើម្បីបើកមើលចម្លើយ — រួចចុច «ចាំហើយ» ដើម្បីតាមដានវឌ្ឍនភាព</p>
+          </div>
+          <div class="text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800">
+            ចាំបាន៖ <span id="fc-mastered-count">0</span> / <span id="fc-total-count">12</span>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap max-w-2xl mx-auto">
+          <div id="flashcard-inner" class="flashcard-inner">
+            <div class="flashcard-face bg-gradient-to-br from-indigo-600 to-purple-700 text-white shadow-lg">
+              <span id="fc-badge" class="text-xs bg-white/20 px-3 py-1 rounded-full mb-3 font-semibold">កាតទី ១ / ១២</span>
+              <div id="fc-front" class="text-lg sm:text-2xl font-bold leading-relaxed"></div>
+              <span class="text-xs text-indigo-200 mt-4">👆 ចុចលើកាតដើម្បីមើលចម្លើយ</span>
+            </div>
+            <div class="flashcard-face flashcard-back bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-500 text-slate-900 shadow-lg">
+              <span class="text-xs bg-emerald-600 text-white px-3 py-1 rounded-full mb-3 font-semibold">ចម្លើយត្រូវទន្ទេញ</span>
+              <div id="fc-back" class="text-base sm:text-xl font-bold text-emerald-950 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+          <button id="fc-prev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">⬅️ មុន</button>
+          <button id="fc-flip" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm">🔄 ត្រឡប់កាត</button>
+          <button id="fc-master" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">✅ ចាំហើយ</button>
+          <button id="fc-next" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">បន្ទាប់ ➡️</button>
+        </div>
+      </div>
+
+      <!-- Master Formula Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-purple-700 text-white px-5 py-3.5">
+          <h2 class="text-base sm:text-lg font-bold">📋 តារាងសង្ខេបរូបមន្ត តម្លៃថេរ និងបុព្វបទខ្នាត (ទំព័រ ៦–១៩)</h2>
+        </div>
+        <div class="p-4 sm:p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-purple-50 text-purple-950 border-b-2 border-purple-200">
+                <th class="p-3 font-bold">ទំហំ / ប្រធានបទ</th>
+                <th class="p-3 font-bold">រូបមន្ត</th>
+                <th class="p-3 font-bold">ខ្នាត & តម្លៃថេរ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-semibold">បន្ទុកអង្គធាតុ / អ៊ីយ៉ុង</td>
+                <td class="p-3 math font-bold text-purple-900">q = ±n|e| &nbsp;|&nbsp; Q = Ze</td>
+                <td class="p-3 math">|e| = 1.6 × 10<sup>−19</sup> C</td>
+              </tr>
+              <tr class="bg-slate-50/60">
+                <td class="p-3 font-semibold">ប៉ះស្វ៊ែរលោហៈប៉ុនគ្នាពីរ</td>
+                <td class="p-3 math font-bold text-purple-900">q' = <span class="frac"><span class="num">q<sub>1</sub> + q<sub>2</sub></span><span class="den">2</span></span></td>
+                <td class="p-3">គិតទាំងសញ្ញា (+ ឬ −)</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">កម្លាំងគូឡុំ (សុញ្ញាកាស)</td>
+                <td class="p-3 math font-bold text-purple-900">F = k · <span class="frac"><span class="num">|q<sub>1</sub>q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span></td>
+                <td class="p-3 math">k = 9 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup></td>
+              </tr>
+              <tr class="bg-slate-50/60">
+                <td class="p-3 font-semibold">កម្លាំងគូឡុំ (មជ្ឈដ្ឋាន ε<sub>r</sub>)</td>
+                <td class="p-3 math font-bold text-purple-900">F = 9 × 10<sup>9</sup> · <span class="frac"><span class="num">1</span><span class="den">ε<sub>r</sub></span></span> · <span class="frac"><span class="num">|q<sub>1</sub>q<sub>2</sub>|</span><span class="den">r<sup>2</sup></span></span></td>
+                <td class="p-3 math">ខ្យល់/សុញ្ញាកាស៖ ε<sub>r</sub> = 1</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">និយមន័យដែនអគ្គិសនី</td>
+                <td class="p-3 math font-bold text-purple-900">E = <span class="frac"><span class="num">F</span><span class="den">|q|</span></span> &nbsp;⇔&nbsp; F = |q|E</td>
+                <td class="p-3 math">E គិតជា N/C ឬ V/m</td>
+              </tr>
+              <tr class="bg-slate-50/60">
+                <td class="p-3 font-semibold">ដែនបង្កើតដោយចំណុចបន្ទុក</td>
+                <td class="p-3 math font-bold text-purple-900">E = k · <span class="frac"><span class="num">|q|</span><span class="den">r<sup>2</sup></span></span></td>
+                <td class="p-3">q &gt; 0 ចាកផ្ចិត • q &lt; 0 ចូលផ្ចិត</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">ដែនឯកសណ្ឋាន (បន្ទះស្រប)</td>
+                <td class="p-3 math font-bold text-purple-900">E = <span class="frac"><span class="num">V</span><span class="den">d</span></span></td>
+                <td class="p-3 math">V (V), d (m), ពី (+) → (−)</td>
+              </tr>
+              <tr class="bg-slate-50/60">
+                <td class="p-3 font-semibold">លំនឹងប៉ោលក្នុងដែនដេក</td>
+                <td class="p-3 math font-bold text-purple-900">tanα = <span class="frac"><span class="num">F<sub>e</sub></span><span class="den">P</span></span> = <span class="frac"><span class="num">|q|E</span><span class="den">mg</span></span> &nbsp;|&nbsp; T = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">P<sup>2</sup> + F<sub>e</sub><sup>2</sup></span></span></td>
+                <td class="p-3 math">P = mg, g = 10 m/s<sup>2</sup></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs sm:text-sm">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><div class="font-bold">mC (មីលី)</div><div class="math font-bold text-amber-800">10<sup>−3</sup> C</div></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><div class="font-bold">μC (មីក្រូ)</div><div class="math font-bold text-amber-800">10<sup>−6</sup> C</div></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><div class="font-bold">nC (ណាណូ)</div><div class="math font-bold text-amber-800">10<sup>−9</sup> C</div></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><div class="font-bold">pC (ពីកូ)</div><div class="math font-bold text-amber-800">10<sup>−12</sup> C</div></div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 col-span-2 sm:col-span-1"><div class="font-bold">cm → m</div><div class="math font-bold text-amber-800">10<sup>−2</sup> m</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ALL 16 EXERCISES (PAGES 7–19) ==================== -->
+    <section id="tab-exercises" class="tab-panel space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="all" class="ex-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white">ទាំងអស់ (១៦)</button>
+          <button data-filter="standard" class="ex-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">🟠 លំហាត់ធម្មតា (១១)</button>
+          <button data-filter="hard" class="ex-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-100 text-rose-900 hover:bg-rose-200">🔴 លំហាត់កម្រិតខ្ពស់ (៥)</button>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-expand-all" class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white hover:bg-teal-700">បើកដំណោះស្រាយទាំងអស់</button>
+          <button id="btn-collapse-all" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 hover:bg-slate-300">លាក់ទាំងអស់</button>
+        </div>
+      </div>
+
+      <div id="exercises-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: HARD EXERCISES + SELF-TEST QUIZ ==================== -->
+    <section id="tab-hard" class="tab-panel space-y-6">
+      <!-- Strategy Guide for Hard Problems -->
+      <div class="bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-rose-700 to-red-600 text-white px-5 py-4">
+          <h2 class="text-lg sm:text-xl font-extrabold">🔥 គន្លឹះដោះស្រាយលំហាត់កម្រិតខ្ពស់ (ទំព័រ ១២–១៩)</h2>
+          <p class="text-rose-100 text-xs sm:text-sm mt-1">លំហាត់ទាំង ៥ នេះគឺជាលំហាត់ដែលឧស្សាហ៍ចេញប្រឡងជាងគេ — ត្រូវចេះវិធីគូរវ៉ិចទ័រ និងបង្កើតសមីការលំនឹង!</p>
+        </div>
+        <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base">
+          <div class="box-hard p-4 rounded-xl">
+            <div class="font-bold text-rose-900">១. រកទីតាំងលំនឹង (ទំព័រ ១២ #២)</div>
+            <p class="text-slate-700 mt-1">បើ <span class="math">q<sub>1</sub>, q<sub>2</sub></span> សញ្ញាដូចគ្នា ចំណុចលំនឹង <span class="math">M</span> ស្ថិតនៅ<strong>ចន្លោះ</strong> <span class="math">A</span> និង <span class="math">B</span> ហើយកៀកបន្ទុកតូចជាង។ សរសេរ <span class="math">F<sub>1</sub> = F<sub>2</sub></span> រួចដកឫសការ៉េទាំងសងខាងដើម្បីគណនាលឿន!</p>
+          </div>
+          <div class="box-hard p-4 rounded-xl">
+            <div class="font-bold text-rose-900">២. ត្រីកោណកែង 3-4-5 (ទំព័រ ១១ #១ & ១៣ #៣)</div>
+            <p class="text-slate-700 mt-1">ផ្ទៀងផ្ទាត់ព្យីតាហ្គ័រជានិច្ច៖ <span class="math">3<sup>2</sup> + 4<sup>2</sup> = 5<sup>2</sup></span> → វ៉ិចទ័រកែងគ្នា (<span class="math">90°</span>) → ប្រើ <span class="math">R = √(R<sub>1</sub><sup>2</sup> + R<sub>2</sub><sup>2</sup>)</span>។</p>
+          </div>
+          <div class="box-hard p-4 rounded-xl">
+            <div class="font-bold text-rose-900">៣. ត្រីកោណសម័ង្ស & ផ្ចិត O (ទំព័រ ១៤ #៤)</div>
+            <p class="text-slate-700 mt-1">មុំរវាងកម្លាំងទាំងពីរគឺ <span class="math">60°</span> ហើយ <span class="math">F<sub>1</sub> = F<sub>2</sub> ⇒ F = F<sub>1</sub>√3</span>។ ចម្ងាយពីកំពូលទៅផ្ចិត <span class="math">O</span> គឺ <span class="math">OA = a / √3</span>។</p>
+          </div>
+          <div class="box-hard p-4 rounded-xl">
+            <div class="font-bold text-rose-900">៤. ប៉ោលអគ្គិសនីក្នុងដែនដេក (ទំព័រ ១៩ #១)</div>
+            <p class="text-slate-700 mt-1">មានកម្លាំង ៣៖ <span class="vec">P</span> (ចុះក្រោម), <span class="vec">F<sub>e</sub></span> (ដេក), <span class="vec">T</span> (តាមខ្សែ)។ លំនឹង៖ <span class="math">tanα = F<sub>e</sub> / P</span> និង <span class="math">T = √(P<sup>2</sup> + F<sub>e</sub><sup>2</sup>)</span>។</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hard Exercises Quick Jump -->
+      <div id="hard-exercises-container" class="space-y-4"></div>
+
+      <!-- Interactive 8-Question Quiz -->
+      <div class="bg-white rounded-2xl shadow-sm border border-indigo-200 overflow-hidden">
+        <div class="bg-indigo-700 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold">🎯 តេស្តខ្លួនឯង (៨ សំណួរទន្ទេញលឿន)</h2>
+            <p class="text-xs sm:text-sm text-indigo-100">សាកល្បងឆ្លើយដោយមិនមើលសៀវភៅ ដើម្បីដឹងថាចាំបានប៉ុន្មានភាគរយ!</p>
+          </div>
+          <div class="bg-white/20 px-3.5 py-1.5 rounded-full text-sm font-bold">
+            ពិន្ទុ៖ <span id="quiz-score">0</span> / 8
+          </div>
+        </div>
+        <div id="quiz-container" class="p-4 sm:p-6 space-y-5"></div>
+        <div class="px-5 pb-5">
+          <button id="btn-reset-quiz" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">🔄 ធ្វើតេស្តឡើងវិញ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: AMAZING PHYSICS FACTS (12 FACTS) ==================== -->
+    <section id="tab-facts" class="tab-panel space-y-5">
+      <!-- Random Fact Spotlight -->
+      <div class="bg-gradient-to-br from-indigo-700 via-blue-700 to-cyan-700 text-white rounded-2xl shadow-md p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-bold bg-white/20 px-3 py-1 rounded-full">💡 តើអ្នកដឹងទេ? — ការពិតអស្ចារ្យអំពីអគ្គិសនី</span>
+          <button type="button" id="btn-random-fact" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">
+            🎲 ចាប់ការពិតចៃដន្យ
+          </button>
+        </div>
+        <div id="random-fact-box" class="bg-white/10 border border-white/20 rounded-xl p-4">
+          <div id="random-fact-title" class="font-extrabold text-base sm:text-lg text-amber-200"></div>
+          <p id="random-fact-body" class="text-sm sm:text-base text-blue-50 mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Fact Category Filters -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap gap-2">
+        <button type="button" data-fcat="all" class="fact-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white">ទាំងអស់ (១២)</button>
+        <button type="button" data-fcat="charge" class="fact-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-100 text-blue-900 hover:bg-blue-200">⚡ បន្ទុក & ផ្លេកបន្ទោរ (៤)</button>
+        <button type="button" data-fcat="field" class="fact-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-purple-100 text-purple-900 hover:bg-purple-200">🧲 កម្លាំងគូឡុំ & ដែន (៤)</button>
+        <button type="button" data-fcat="tech" class="fact-filter px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-100 text-teal-900 hover:bg-teal-200">🌍 ធម្មជាតិ & បច្ចេកវិទ្យា (៤)</button>
+      </div>
+
+      <!-- Facts Grid -->
+      <div id="facts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== HELPER FOR STACKED FRACTIONS ====================
+    function frac(num, den) {
+      return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body">${body}</span></span>`;
+    }
+
+    // ==================== FLASHCARDS DATA (12 CARDS) ====================
+    const flashcards = [
+      {
+        front: "តើអគ្គិសនីកម្មជាអ្វី? ហើយមានប៉ុន្មានប្រភេទ?",
+        back: "អគ្គិសនីកម្ម គឺជាអំពើដែលធ្វើឲ្យអង្គធាតុលើស ឬខ្វះអេឡិចត្រុង។ មាន ៣ ប្រភេទ៖ ដោយកកិត, ដោយប៉ះ, និងដោយឥទ្ធិពល។"
+      },
+      {
+        front: "តើបន្ទុកអេឡិចត្រុង (q<sub>e</sub>) និងម៉ាសអេឡិចត្រុង (m<sub>e</sub>) ស្មើប៉ុន្មាន?",
+        back: `<span class="math">q<sub>e</sub> = −1.6 × 10<sup>−19</sup> C</span><br><span class="math">m<sub>e</sub> = 9.11 × 10<sup>−31</sup> kg</span>`
+      },
+      {
+        front: "តើបន្ទុកប្រូតុង (q<sub>p</sub>) និងម៉ាសប្រូតុង (m<sub>p</sub>) ស្មើប៉ុន្មាន?",
+        back: `<span class="math">q<sub>p</sub> = +1.6 × 10<sup>−19</sup> C</span><br><span class="math">m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg</span>`
+      },
+      {
+        front: "ពេលស្វ៊ែរលោហៈប៉ុនគ្នាពីរ (q<sub>1</sub>, q<sub>2</sub>) ប៉ះគ្នា រួចដកចេញ តើបន្ទុកថ្មី q' ស្មើប៉ុន្មាន?",
+        back: `<span class="math text-2xl">q' = ${frac("q<sub>1</sub> + q<sub>2</sub>", "2")}</span><br><span class="text-sm font-normal text-slate-700">(ត្រូវគិតទាំងសញ្ញា + ឬ − របស់បន្ទុកនីមួយៗ)</span>`
+      },
+      {
+        front: "សរសេររូបមន្តច្បាប់គូឡុំក្នុងមជ្ឈដ្ឋានឌីអេឡិចទ្រិច (ε<sub>r</sub>) និងតម្លៃ k!",
+        back: `<span class="math text-xl">F = 9 × 10<sup>9</sup> · ${frac("1", "ε<sub>r</sub>")} · ${frac("|q<sub>1</sub>q<sub>2</sub>|", "r<sup>2</sup>")}</span><br><span class="text-sm font-normal text-slate-700">ក្នុងសុញ្ញាកាស/ខ្យល់៖ ε<sub>r</sub> = 1 និង k = 9 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup></span>`
+      },
+      {
+        front: "បើចម្ងាយ r កើនឡើង ២ ដង (ឬថយចុះពាក់កណ្តាល) តើកម្លាំងគូឡុំ F ប្រែប្រួលដូចម្តេច?",
+        back: `បើ r កើន ២ ដង → F ថយចុះ <strong>៤ ដង</strong> (${frac("F", "4")})<br>បើ r ថយពាក់កណ្តាល → F កើនឡើង <strong>៤ ដង</strong> (4F)`
+      },
+      {
+        front: "សរសេររូបមន្តផលបូកវ៉ិចទ័រទាំង ៤ ករណី (កម្លាំង F ឬដែន E)!",
+        back: `① ដូចគ្នា៖ <span class="math">F<sub>1</sub> + F<sub>2</sub></span><br>② ផ្ទុយគ្នា៖ <span class="math">|F<sub>1</sub> − F<sub>2</sub>|</span><br>③ កែងគ្នា៖ <span class="math">${sqrt("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>")}</span><br>④ មុំ θ៖ <span class="math">${sqrt("F<sub>1</sub><sup>2</sup> + 2F<sub>1</sub>F<sub>2</sub>cosθ + F<sub>2</sub><sup>2</sup>")}</span>`
+      },
+      {
+        front: "តើទិសដៅនៃកម្លាំង <span class='vec'>F</span> ធៀបនឹងដែន <span class='vec'>E</span> យ៉ាងដូចម្តេច?",
+        back: `បើ <span class="math">q &gt; 0</span>៖ <span class="vec">F</span> មានទិសដៅ<strong>ដូច</strong> <span class="vec">E</span> (↑↑)<br>បើ <span class="math">q &lt; 0</span>៖ <span class="vec">F</span> មានទិសដៅ<strong>ផ្ទុយ</strong>ពី <span class="vec">E</span> (↑↓)`
+      },
+      {
+        front: "តើទិសដៅនៃដែនអគ្គិសនី <span class='vec'>E</span> បង្កើតដោយចំណុចបន្ទុក q យ៉ាងដូចម្តេច?",
+        back: `បើ <span class="math">q &gt; 0</span>៖ <span class="vec">E</span> <strong>ចាកផ្ចិត</strong> (ចេញពីបន្ទុក +)<br>បើ <span class="math">q &lt; 0</span>៖ <span class="vec">E</span> <strong>ចូលផ្ចិត</strong> (រត់ចូលបន្ទុក −)`
+      },
+      {
+        front: "តើដែនអគ្គិសនីនៅចន្លោះបន្ទះលោហៈស្របគ្នាពីរមានរូបមន្ត និងទិសដៅដូចម្តេច?",
+        back: `<span class="math text-2xl">E = ${frac("V", "d")}</span><br>ទិសកែងនឹងបន្ទះទាំងពីរ • ទិសដៅពីបន្ទះ <strong>(+)</strong> ទៅបន្ទះ <strong>(−)</strong>`
+      },
+      {
+        front: "តើបុព្វបទ mC, μC, nC, pC ស្មើប៉ុន្មានគូឡុំ (C)?",
+        back: `<span class="math">1 mC = 10<sup>−3</sup> C &nbsp;|&nbsp; 1 μC = 10<sup>−6</sup> C</span><br><span class="math">1 nC = 10<sup>−9</sup> C &nbsp;|&nbsp; 1 pC = 10<sup>−12</sup> C</span>`
+      },
+      {
+        front: "ក្នុងលំហាត់ប៉ោលអគ្គិសនី (ទំព័រ ១៩) តើរូបមន្តរកមុំ α និងតំណឹងខ្សែ T ជាអ្វី?",
+        back: `<span class="math">tanα = ${frac("F<sub>e</sub>", "P")} = ${frac("|q|E", "mg")}</span><br><span class="math">T = ${sqrt("P<sup>2</sup> + F<sub>e</sub><sup>2</sup>")}</span>`
+      }
+    ];
+
+    let fcIndex = 0;
+    const fcMastered = new Set();
+
+    function renderFlashcard() {
+      const card = flashcards[fcIndex];
+      const inner = document.getElementById("flashcard-inner");
+      inner.classList.remove("flipped");
+      document.getElementById("fc-badge").textContent = `កាតទី ${fcIndex + 1} / ${flashcards.length}` + (fcMastered.has(fcIndex) ? " ✓ ចាំហើយ" : "");
+      document.getElementById("fc-front").innerHTML = card.front;
+      document.getElementById("fc-back").innerHTML = card.back;
+      document.getElementById("fc-mastered-count").textContent = fcMastered.size;
+      document.getElementById("fc-total-count").textContent = flashcards.length;
+    }
+
+    // ==================== ALL 16 WORKBOOK EXERCISES (PAGES 7–19) ====================
+    const exercises = [
+      {
+        id: "ex1", page: "ទំព័រ ៧", num: "លំហាត់ ១.១ (ទំព័រ ៧ #១)", level: "standard",
+        question: `តើគេត្រូវដកអេឡិចត្រុងចេញចំនួនប៉ុន្មានដើម្បីឲ្យកាក់មួយផ្ទុកបន្ទុក <span class="math font-bold">1.0 × 10<sup>−7</sup> C</span>?`,
+        steps: [
+          `<strong>បម្រាប់៖</strong> បន្ទុក <span class="math">q = +1.0 × 10<sup>−7</sup> C</span>, បន្ទុកបឋម <span class="math">|e| = 1.6 × 10<sup>−19</sup> C</span>។`,
+          `<strong>រូបមន្ត៖</strong> ដោយកាក់ផ្ទុកបន្ទុកវិជ្ជមាន (ដកអេឡិចត្រុងចេញ) យើងមាន <span class="math">q = n · |e|</span> ⇒ <span class="math">n = ${frac("q", "|e|")}</span>`,
+          `<strong>ជំនួសលេខ៖</strong> <span class="math">n = ${frac("1.0 × 10<sup>−7</sup>", "1.6 × 10<sup>−19</sup>")} = ${frac("1.0", "1.6")} × 10<sup>−7 − (−19)</sup> = 0.625 × 10<sup>12</sup> = 6.25 × 10<sup>11</sup></span>`
+        ],
+        answer: `ដូច្នេះ គេត្រូវដកអេឡិចត្រុងចេញចំនួន <span class="math font-bold">n = 6.25 × 10<sup>11</sup></span> អេឡិចត្រុង។`
+      },
+      {
+        id: "ex2", page: "ទំព័រ ៧", num: "លំហាត់ ១.២ (ទំព័រ ៧ #២)", level: "standard",
+        question: `គណនាបន្ទុករបស់ណ្វៃយ៉ូអាតូមអុកស៊ីសែន បើគេដឹងថាវាមានលេខលំដាប់ <span class="math font-bold">z = 8</span>។ គេឲ្យបន្ទុកបឋម <span class="math font-bold">e = 1.6 × 10<sup>−19</sup> C</span>។`,
+        steps: [
+          `<strong>បម្រាប់៖</strong> <span class="math">z = 8</span>, <span class="math">e = 1.6 × 10<sup>−19</sup> C</span>។`,
+          `<strong>រូបមន្តបន្ទុកណ្វៃយ៉ូ៖</strong> <span class="math">Q = z · e</span>`,
+          `<strong>ជំនួសលេខ៖</strong> <span class="math">Q = 8 × (1.6 × 10<sup>−19</sup> C) = 12.8 × 10<sup>−19</sup> C = 1.28 × 10<sup>−18</sup> C</span>`
+        ],
+        answer: `បន្ទុករបស់ណ្វៃយ៉ូអាតូមអុកស៊ីសែនគឺ <span class="math font-bold">Q = +1.28 × 10<sup>−18</sup> C</span>។`
+      },
+      {
+        id: "ex3", page: "ទំព័រ ៨", num: "លំហាត់ ១.៣ (ទំព័រ ៨ #៣)", level: "standard",
+        question: `គេមានស្វ៊ែរលោហៈពីរប៉ុនគ្នា ដែលស្វ៊ែរទីមួយខ្វះអេឡិចត្រុងចំនួន <span class="math font-bold">2.00 × 10<sup>10</sup></span> និងស្វ៊ែរទីពីរលើសអេឡិចត្រុងចំនួន <span class="math font-bold">1.00 × 10<sup>10</sup></span>។<br>ក. គណនាបន្ទុករបស់ស្វ៊ែរនីមួយៗ<br>ខ. បើគេដាក់ស្វ៊ែរទាំងពីរឲ្យប៉ះគ្នា រួចដាក់វាឲ្យឃ្លាតពីគ្នា ចូរគណនាបន្ទុករបស់ស្វ៊ែរនីមួយៗក្រោយពេលប៉ះគ្នា។`,
+        steps: [
+          `<strong>ក. គណនាបន្ទុកស្វ៊ែរនីមួយៗ៖</strong><br>• ស្វ៊ែរទី១ ខ្វះអេឡិចត្រុង (បន្ទុក +)៖ <span class="math">q<sub>1</sub> = +n<sub>1</sub>|e| = +(2.00 × 10<sup>10</sup>) × (1.6 × 10<sup>−19</sup>) = +3.2 × 10<sup>−9</sup> C</span><br>• ស្វ៊ែរទី២ លើសអេឡិចត្រុង (បន្ទុក −)៖ <span class="math">q<sub>2</sub> = −n<sub>2</sub>|e| = −(1.00 × 10<sup>10</sup>) × (1.6 × 10<sup>−19</sup>) = −1.6 × 10<sup>−9</sup> C</span>`,
+          `<strong>ខ. បន្ទុកក្រោយពេលប៉ះគ្នា៖</strong> ដោយស្វ៊ែរទាំងពីរប៉ុនគ្នា បន្ទុកសរុបត្រូវចែកស្មើគ្នា៖<br><span class="math">q'<sub>1</sub> = q'<sub>2</sub> = ${frac("q<sub>1</sub> + q<sub>2</sub>", "2")} = ${frac("3.2 × 10<sup>−9</sup> + (−1.6 × 10<sup>−9</sup>)", "2")} = ${frac("1.6 × 10<sup>−9</sup>", "2")} = +0.8 × 10<sup>−9</sup> C = +8.0 × 10<sup>−10</sup> C</span>`
+        ],
+        answer: `ក. <span class="math font-bold">q<sub>1</sub> = +3.2 × 10<sup>−9</sup> C</span> និង <span class="math font-bold">q<sub>2</sub> = −1.6 × 10<sup>−9</sup> C</span> &nbsp;|&nbsp; ខ. <span class="math font-bold">q'<sub>1</sub> = q'<sub>2</sub> = +8.0 × 10<sup>−10</sup> C</span>`
+      },
+      {
+        id: "ex4", page: "ទំព័រ ៨", num: "លំហាត់ ១.៤ (ទំព័រ ៨ #៤)", level: "standard",
+        question: `គណនាបន្ទុកករណីនីមួយៗខាងក្រោម៖ ក. អ៊ីយ៉ុង <span class="math font-bold">H<sup>+</sup></span> &nbsp;&nbsp; ខ. អ៊ីយ៉ុង <span class="math font-bold">Na<sup>+</sup></span>`,
+        steps: [
+          `<strong>ក. អ៊ីយ៉ុង H<sup>+</sup>៖</strong> បាត់អេឡិចត្រុង ១ (<span class="math">n = 1</span>) ⇒ <span class="math">q = +1 × (1.6 × 10<sup>−19</sup> C) = +1.6 × 10<sup>−19</sup> C</span>`,
+          `<strong>ខ. អ៊ីយ៉ុង Na<sup>+</sup>៖</strong> បាត់អេឡិចត្រុង ១ (<span class="math">n = 1</span>) ⇒ <span class="math">q = +1 × (1.6 × 10<sup>−19</sup> C) = +1.6 × 10<sup>−19</sup> C</span>`
+        ],
+        answer: `ក. <span class="math font-bold">q(H<sup>+</sup>) = +1.6 × 10<sup>−19</sup> C</span> &nbsp;|&nbsp; ខ. <span class="math font-bold">q(Na<sup>+</sup>) = +1.6 × 10<sup>−19</sup> C</span>`
+      },
+      {
+        id: "ex5", page: "ទំព័រ ៩", num: "លំហាត់ ២.១ (ទំព័រ ៩ #១)", level: "standard",
+        question: `គណនាកម្លាំងអគ្គិសនីដែលមានអំពើរវាងចំណុចបន្ទុកអគ្គិសនី <span class="math font-bold">q<sub>1</sub> = 3 × 10<sup>−9</sup> C</span>, <span class="math font-bold">q<sub>2</sub> = −5 × 10<sup>−9</sup> C</span> ដាក់នៅត្រង់ពីរចំណុច <span class="math font-bold">A</span> និង <span class="math font-bold">B</span> ដែលមានចម្ងាយ <span class="math font-bold">r = 50 cm</span> ពីគ្នា ហើយស្ថិតនៅក្នុងប្រេងកាតដែលមានពែមីទីវីតេធៀប <span class="math font-bold">ε<sub>r</sub> = 2</span>។`,
+        steps: [
+          `<strong>បម្រាប់ & បំប្លែងខ្នាត៖</strong> <span class="math">q<sub>1</sub> = 3 × 10<sup>−9</sup> C</span>, <span class="math">q<sub>2</sub> = −5 × 10<sup>−9</sup> C</span>, <span class="math">r = 50 cm = 0.5 m = 5 × 10<sup>−1</sup> m</span>, <span class="math">ε<sub>r</sub> = 2</span>។`,
+          `<strong>រូបមន្ត៖</strong> <span class="math">F = 9 × 10<sup>9</sup> · ${frac("1", "ε<sub>r</sub>")} · ${frac("|q<sub>1</sub> · q<sub>2</sub>|", "r<sup>2</sup>")}</span>`,
+          `<strong>ជំនួសលេខ៖</strong> <span class="math">F = 9 × 10<sup>9</sup> · ${frac("1", "2")} · ${frac("|3 × 10<sup>−9</sup> × (−5 × 10<sup>−9</sup>)|", "(0.5)<sup>2</sup>")} = ${frac("9 × 10<sup>9</sup> × 15 × 10<sup>−18</sup>", "2 × 0.25")} = ${frac("135 × 10<sup>−9</sup>", "0.5")} = 270 × 10<sup>−9</sup> N = 2.7 × 10<sup>−7</sup> N</span>`
+        ],
+        answer: `កម្លាំងអគ្គិសនី (កម្លាំងទាញគ្នាចូល ព្រោះបន្ទុកផ្ទុយសញ្ញា) គឺ <span class="math font-bold">F = 2.7 × 10<sup>−7</sup> N</span>។`
+      },
+      {
+        id: "ex6", page: "ទំព័រ ១០", num: "លំហាត់ ២.២ (ទំព័រ ១០ #២)", level: "standard",
+        question: `ស្វ៊ែរលោហៈពីរមានបន្ទុកអគ្គិសនីរៀងគ្នាគឺ <span class="math font-bold">q<sub>A</sub> = 2 × 10<sup>−7</sup> C</span> និង <span class="math font-bold">q<sub>B</sub> = 4.5 × 10<sup>−7</sup> C</span> មានអំពើលើគ្នាដោយកម្លាំងអគ្គិសនី <span class="math font-bold">F = 0.1 N</span> (ក្នុងសុញ្ញាកាស)។ គណនាចម្ងាយរវាងបន្ទុកទាំងពីរ។`,
+        steps: [
+          `<strong>រូបមន្ត៖</strong> <span class="math">F = k · ${frac("|q<sub>A</sub> · q<sub>B</sub>|", "r<sup>2</sup>")}</span> ⇒ <span class="math">r<sup>2</sup> = ${frac("k · |q<sub>A</sub> · q<sub>B</sub>|", "F")}</span> ⇒ <span class="math">r = ${sqrt(frac("k · |q<sub>A</sub> · q<sub>B</sub>|", "F"))}</span>`,
+          `<strong>គណនា r<sup>2</sup>៖</strong> <span class="math">r<sup>2</sup> = ${frac("9 × 10<sup>9</sup> × 2 × 10<sup>−7</sup> × 4.5 × 10<sup>−7</sup>", "0.1")} = ${frac("81 × 10<sup>−5</sup>", "10<sup>−1</sup>")} = 81 × 10<sup>−4</sup> m<sup>2</sup></span>`,
+          `<strong>ដកឫសការ៉េ៖</strong> <span class="math">r = ${sqrt("81 × 10<sup>−4</sup>")} = 9 × 10<sup>−2</sup> m = 0.09 m = 9 cm</span>`
+        ],
+        answer: `ចម្ងាយរវាងបន្ទុកទាំងពីរគឺ <span class="math font-bold">r = 0.09 m = 9 cm</span>។`
+      },
+      {
+        id: "ex7", page: "ទំព័រ ១០", num: "លំហាត់ ២.៣ (ទំព័រ ១០ #៣)", level: "standard",
+        question: `ចំណុចបន្ទុកអគ្គិសនីពីរ <span class="math font-bold">q<sub>A</sub></span> និង <span class="math font-bold">q<sub>B</sub></span> ស្ថិតនៅចម្ងាយ <span class="math font-bold">r</span> ពីគ្នា មានអំពើទៅវិញទៅមកដោយកម្លាំង <span class="math font-bold">F = 4 × 10<sup>−4</sup> N</span>។ បើគេបង្កើនបន្ទុក <span class="math font-bold">q<sub>A</sub></span> ពីរដង ហើយបង្កើនបន្ទុក <span class="math font-bold">q<sub>B</sub></span> បីដង រួចចម្ងាយ <span class="math font-bold">r' = ${frac("r", "2")}</span>។ គណនាកម្លាំងអគ្គិសនីថ្មី។`,
+        steps: [
+          `<strong>ករណីដើម៖</strong> <span class="math">F = k · ${frac("|q<sub>A</sub> · q<sub>B</sub>|", "r<sup>2</sup>")} = 4 × 10<sup>−4</sup> N</span>`,
+          `<strong>ករណីថ្មី៖</strong> <span class="math">q'<sub>A</sub> = 2q<sub>A</sub></span>, <span class="math">q'<sub>B</sub> = 3q<sub>B</sub></span>, <span class="math">r' = ${frac("r", "2")}</span>`,
+          `<strong>ជំនួសចូលរូបមន្ត F'៖</strong> <span class="math">F' = k · ${frac("|2q<sub>A</sub> · 3q<sub>B</sub>|", "(r/2)<sup>2</sup>")} = k · ${frac("6|q<sub>A</sub>q<sub>B</sub>|", "r<sup>2</sup> / 4")} = 6 × 4 × k · ${frac("|q<sub>A</sub>q<sub>B</sub>|", "r<sup>2</sup>")} = 24F</span>`,
+          `<strong>គណនាតម្លៃ៖</strong> <span class="math">F' = 24 × (4 × 10<sup>−4</sup> N) = 96 × 10<sup>−4</sup> N = 9.6 × 10<sup>−3</sup> N</span>`
+        ],
+        answer: `កម្លាំងអគ្គិសនីថ្មីគឺ <span class="math font-bold">F' = 9.6 × 10<sup>−3</sup> N</span> (កើន ២៤ ដង)។`
+      },
+      {
+        id: "ex8", page: "ទំព័រ ១១", num: "លំហាត់ ៣.១ (ទំព័រ ១១ #១)", level: "standard",
+        question: `គេមានចំណុចបន្ទុកអគ្គិសនីពីរគឺ <span class="math font-bold">q<sub>1</sub> = +3 × 10<sup>−9</sup> C</span>, <span class="math font-bold">q<sub>2</sub> = −4 × 10<sup>−9</sup> C</span> ដាក់ត្រង់ពីរចំណុច <span class="math font-bold">A</span> និង <span class="math font-bold">B</span> ចម្ងាយ <span class="math font-bold">AB = 5 cm</span>។ គណនាកម្លាំងអគ្គិសនីដែលមានអំពើលើបន្ទុក <span class="math font-bold">q = 10<sup>−9</sup> C</span> ដាក់ត្រង់ <span class="math font-bold">M</span> ចម្ងាយ <span class="math font-bold">3 cm</span> ពី <span class="math font-bold">A</span> និង <span class="math font-bold">4 cm</span> ពី <span class="math font-bold">B</span>។`,
+        svg: `<svg viewBox="0 0 280 125" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-slate-200 my-2">
+          <defs><marker id="ar1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker></defs>
+          <polygon points="40,95 210,95 101,25" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="40" cy="95" r="7" fill="#ef4444"/><text x="40" y="99" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">+</text>
+          <text x="26" y="114" font-size="11" font-weight="bold" fill="#991b1b">A (q₁+)</text>
+          <circle cx="210" cy="95" r="7" fill="#2563eb"/><text x="210" y="99" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">−</text>
+          <text x="195" y="114" font-size="11" font-weight="bold" fill="#1e40af">B (q₂−)</text>
+          <circle cx="101" cy="25" r="6" fill="#d97706"/><text x="101" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">M (q+)</text>
+          <line x1="101" y1="25" x2="132" y2="2" stroke="#dc2626" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="142" y="12" font-size="11" font-weight="bold" fill="#dc2626">F₁ (ច្រាន)</text>
+          <line x1="101" y1="25" x2="148" y2="55" stroke="#dc2626" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="155" y="52" font-size="11" font-weight="bold" fill="#dc2626">F₂ (ទាញ)</text>
+          <line x1="101" y1="25" x2="178" y2="32" stroke="#059669" stroke-width="2.4" marker-end="url(#ar2)"/>
+          <text x="184" y="34" font-size="11" font-weight="bold" fill="#059669">F សរុប</text>
+          <text x="56" y="58" font-size="10" fill="#475569">3cm</text>
+          <text x="165" y="72" font-size="10" fill="#475569">4cm</text>
+          <text x="120" y="110" font-size="10" fill="#475569">AB = 5cm</text>
+        </svg>`,
+        steps: [
+          `<strong>ផ្ទៀងផ្ទាត់មុំត្រីកោណ AMB៖</strong> <span class="math">AM<sup>2</sup> + BM<sup>2</sup> = 3<sup>2</sup> + 4<sup>2</sup> = 9 + 16 = 25 = 5<sup>2</sup> = AB<sup>2</sup></span> ⇒ ត្រីកោណ <span class="math">AMB</span> កែងត្រង់ <span class="math">M</span> (<span class="math">∠AMB = 90°</span>) ដូច្នេះ <span class="vec">F</span><sub>1</sub> ⊥ <span class="vec">F</span><sub>2</sub>។`,
+          `<strong>គណនា F<sub>1</sub> (q<sub>1</sub> ច្រាន q)៖</strong> <span class="math">F<sub>1</sub> = 9 × 10<sup>9</sup> · ${frac("3 × 10<sup>−9</sup> × 10<sup>−9</sup>", "(3 × 10<sup>−2</sup>)<sup>2</sup>")} = ${frac("27 × 10<sup>−9</sup>", "9 × 10<sup>−4</sup>")} = 3 × 10<sup>−5</sup> N</span>`,
+          `<strong>គណនា F<sub>2</sub> (q<sub>2</sub> ទាញ q)៖</strong> <span class="math">F<sub>2</sub> = 9 × 10<sup>9</sup> · ${frac("4 × 10<sup>−9</sup> × 10<sup>−9</sup>", "(4 × 10<sup>−2</sup>)<sup>2</sup>")} = ${frac("36 × 10<sup>−9</sup>", "16 × 10<sup>−4</sup>")} = 2.25 × 10<sup>−5</sup> N</span>`,
+          `<strong>គណនាកម្លាំងសរុប F (កែងគ្នា)៖</strong> <span class="math">F = ${sqrt("F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>")} = ${sqrt("(3 × 10<sup>−5</sup>)<sup>2</sup> + (2.25 × 10<sup>−5</sup>)<sup>2</sup>")} = ${sqrt("9 + 5.0625")} × 10<sup>−5</sup> = ${sqrt("14.0625")} × 10<sup>−5</sup> = 3.75 × 10<sup>−5</sup> N</span>`
+        ],
+        answer: `កម្លាំងអគ្គិសនីសរុបលើបន្ទុក <span class="math">q</span> ត្រង់ <span class="math">M</span> គឺ <span class="math font-bold">F = 3.75 × 10<sup>−5</sup> N</span>។`
+      },
+      {
+        id: "ex9", page: "ទំព័រ ១២", num: "លំហាត់ ៣.២ (ទំព័រ ១២ #២)", level: "hard",
+        question: `គេយកចំណុចបន្ទុកពីរ <span class="math font-bold">q<sub>1</sub> = 2 × 10<sup>−9</sup> C</span> និង <span class="math font-bold">q<sub>2</sub> = 8 × 10<sup>−9</sup> C</span> ទៅដាក់ត្រង់ពីរចំណុច <span class="math font-bold">A</span> និង <span class="math font-bold">B</span> ចម្ងាយ <span class="math font-bold">a = 27 cm</span> ពីគ្នា។<br>ក. គណនាកម្លាំងអគ្គិសនីដែលមានអំពើរវាងបន្ទុកទាំងពីរ<br>ខ. ចូរកំណត់ទីតាំងនៃចំណុច <span class="math font-bold">M</span> មួយដែលស្ថិតនៅចន្លោះ <span class="math font-bold">A</span> និង <span class="math font-bold">B</span> ដើម្បីឲ្យបន្ទុក <span class="math font-bold">q &gt; 0</span> ដាក់ត្រង់ចំណុចនោះមានលំនឹង។`,
+        steps: [
+          `<strong>ក. កម្លាំងរវាង q<sub>1</sub> និង q<sub>2</sub>៖</strong> <span class="math">a = 27 cm = 0.27 m</span><br><span class="math">F = 9 × 10<sup>9</sup> · ${frac("(2 × 10<sup>−9</sup>)(8 × 10<sup>−9</sup>)", "(0.27)<sup>2</sup>")} = ${frac("144 × 10<sup>−9</sup>", "0.0729")} ≈ 1.98 × 10<sup>−6</sup> N</span>`,
+          `<strong>ខ. កំណត់ទីតាំងលំនឹង M៖</strong> តាង <span class="math">AM = x</span> នោះ <span class="math">BM = 27 − x</span> (គិតជា cm)។ ដើម្បីឲ្យ <span class="math">q</span> មានលំនឹង៖ <span class="vec">F</span><sub>1</sub> + <span class="vec">F</span><sub>2</sub> = <span class="vec">0</span> ⇒ <span class="math">F<sub>1</sub> = F<sub>2</sub></span> (ទិសដៅផ្ទុយគ្នា)`,
+          `<strong>បង្កើតសមីការ៖</strong> <span class="math">k · ${frac("q<sub>1</sub>q", "x<sup>2</sup>")} = k · ${frac("q<sub>2</sub>q", "(27 − x)<sup>2</sup>")}</span> ⇒ សម្រួល <span class="math">k</span> និង <span class="math">q</span> បាន <span class="math">${frac("2 × 10<sup>−9</sup>", "x<sup>2</sup>")} = ${frac("8 × 10<sup>−9</sup>", "(27 − x)<sup>2</sup>")}</span> ⇒ <span class="math">${frac("1", "x<sup>2</sup>")} = ${frac("4", "(27 − x)<sup>2</sup>")}</span>`,
+          `<strong>ដកឫសការ៉េទាំងសងខាង (ព្រោះ x &gt; 0, 27−x &gt; 0)៖</strong> <span class="math">${frac("1", "x")} = ${frac("2", "27 − x")}</span> ⇒ <span class="math">2x = 27 − x</span> ⇒ <span class="math">3x = 27</span> ⇒ <span class="math">x = 9 cm</span> និង <span class="math">BM = 27 − 9 = 18 cm</span>`
+        ],
+        answer: `ក. <span class="math font-bold">F ≈ 1.98 × 10<sup>−6</sup> N</span> &nbsp;|&nbsp; ខ. ចំណុច <span class="math font-bold">M</span> ស្ថិតនៅចម្ងាយ <span class="math font-bold">9 cm</span> ពី <span class="math font-bold">A</span> និង <span class="math font-bold">18 cm</span> ពី <span class="math font-bold">B</span>។`
+      },
+      {
+        id: "ex10", page: "ទំព័រ ១៣", num: "លំហាត់ ៣.៣ (ទំព័រ ១៣ #៣)", level: "hard",
+        question: `គេយកចំណុចបន្ទុកអគ្គិសនីពីរ <span class="math font-bold">q<sub>1</sub> = −10 nC</span> និង <span class="math font-bold">q<sub>2</sub> = 40 nC</span> ដាក់ត្រង់ពីរចំណុច <span class="math font-bold">A</span> និង <span class="math font-bold">B</span> ចម្ងាយ <span class="math font-bold">5 cm</span> ពីគ្នា។<br>ក. គណនាដែនអគ្គិសនីត្រង់ចំណុច <span class="math font-bold">M</span> ស្ថិតនៅចម្ងាយ <span class="math font-bold">3 cm</span> ពី <span class="math font-bold">A</span> និង <span class="math font-bold">4 cm</span> ពី <span class="math font-bold">B</span><br>ខ. គណនាកម្លាំងអគ្គិសនីដែលរងដោយបន្ទុក <span class="math font-bold">q' = −10<sup>−9</sup> C</span> ដាក់ត្រង់ <span class="math font-bold">M</span>។`,
+        steps: [
+          `<strong>ពិនិត្យត្រីកោណ AMB៖</strong> <span class="math">3<sup>2</sup> + 4<sup>2</sup> = 5<sup>2</sup></span> ⇒ <span class="math">∠AMB = 90°</span>។ <span class="vec">E</span><sub>1</sub> ចូលផ្ចិត <span class="math">A</span> (ព្រោះ <span class="math">q<sub>1</sub> &lt; 0</span>) និង <span class="vec">E</span><sub>2</sub> ចាកផ្ចិត <span class="math">B</span> (ព្រោះ <span class="math">q<sub>2</sub> &gt; 0</span>) ⇒ <span class="vec">E</span><sub>1</sub> ⊥ <span class="vec">E</span><sub>2</sub>។`,
+          `<strong>គណនា E<sub>1</sub> និង E<sub>2</sub>៖</strong><br>• <span class="math">E<sub>1</sub> = 9 × 10<sup>9</sup> · ${frac("10 × 10<sup>−9</sup>", "(3 × 10<sup>−2</sup>)<sup>2</sup>")} = ${frac("90", "9 × 10<sup>−4</sup>")} = 10 × 10<sup>4</sup> = 1.0 × 10<sup>5</sup> N/C</span><br>• <span class="math">E<sub>2</sub> = 9 × 10<sup>9</sup> · ${frac("40 × 10<sup>−9</sup>", "(4 × 10<sup>−2</sup>)<sup>2</sup>")} = ${frac("360", "16 × 10<sup>−4</sup>")} = 22.5 × 10<sup>4</sup> = 2.25 × 10<sup>5</sup> N/C</span>`,
+          `<strong>ក. ដែនអគ្គិសនីសរុប E៖</strong> <span class="math">E = ${sqrt("E<sub>1</sub><sup>2</sup> + E<sub>2</sub><sup>2</sup>")} = ${sqrt("1<sup>2</sup> + 2.25<sup>2</sup>")} × 10<sup>5</sup> = ${sqrt("1 + 5.0625")} × 10<sup>5</sup> = ${sqrt("6.0625")} × 10<sup>5</sup> ≈ 2.46 × 10<sup>5</sup> N/C</span>`,
+          `<strong>ខ. កម្លាំងលើ q' = −10<sup>−9</sup> C៖</strong> <span class="math">F = |q'| · E = 10<sup>−9</sup> × (2.46 × 10<sup>5</sup>) = 2.46 × 10<sup>−4</sup> N</span> (មានទិសដៅផ្ទុយពី <span class="vec">E</span> ព្រោះ <span class="math">q' &lt; 0</span>)។`
+        ],
+        answer: `ក. <span class="math font-bold">E ≈ 2.46 × 10<sup>5</sup> N/C</span> &nbsp;|&nbsp; ខ. <span class="math font-bold">F ≈ 2.46 × 10<sup>−4</sup> N</span>`
+      },
+      {
+        id: "ex11", page: "ទំព័រ ១៤", num: "លំហាត់ ៣.៤ (ទំព័រ ១៤ #៤)", level: "hard",
+        question: `នៅត្រង់កំពូល <span class="math font-bold">A, B, C</span> នៃត្រីកោណសម័ង្សដែលមានជ្រុងប្រវែង <span class="math font-bold">a = 30 cm</span> គេដាក់ជាបន្តបន្ទាប់នូវចំណុចបន្ទុកអគ្គិសនី <span class="math font-bold">q = 10<sup>−9</sup> C</span> ដូចគ្នា។<br>ក. គណនាកម្លាំងអគ្គិសនីដែលមានអំពើលើបន្ទុក <span class="math font-bold">q</span> នៅត្រង់កំពូល <span class="math font-bold">A</span><br>ខ. គេដាក់បន្ទុក <span class="math font-bold">q'</span> មួយនៅត្រង់ផ្ចិត <span class="math font-bold">O</span> នៃត្រីកោណ។ ចូរកំណត់សញ្ញា និងតម្លៃនៃបន្ទុក <span class="math font-bold">q'</span> ដើម្បីឲ្យបន្ទុក <span class="math font-bold">q</span> នៅត្រង់ <span class="math font-bold">A</span> មានលំនឹង។`,
+        svg: `<svg viewBox="0 0 260 155" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-rose-200 my-2">
+          <defs><marker id="arTri" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+          <marker id="arTriG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker></defs>
+          <polygon points="130,45 70,140 190,140" fill="#fef2f2" stroke="#f87171" stroke-width="1.6"/>
+          <line x1="130" y1="45" x2="130" y2="108" stroke="#64748b" stroke-dasharray="3,3"/>
+          <circle cx="130" cy="45" r="6" fill="#ef4444"/><text x="142" y="49" font-size="11" font-weight="bold">A (+q)</text>
+          <circle cx="70" cy="140" r="6" fill="#ef4444"/><text x="36" y="146" font-size="11" font-weight="bold">B (+q)</text>
+          <circle cx="190" cy="140" r="6" fill="#ef4444"/><text x="200" y="146" font-size="11" font-weight="bold">C (+q)</text>
+          <circle cx="130" cy="108" r="6" fill="#2563eb"/><text x="141" y="112" font-size="11" font-weight="bold" fill="#1e40af">O (q' −)</text>
+          <line x1="130" y1="45" x2="152" y2="12" stroke="#dc2626" stroke-width="2" marker-end="url(#arTri)"/>
+          <line x1="130" y1="45" x2="108" y2="12" stroke="#dc2626" stroke-width="2" marker-end="url(#arTri)"/>
+          <line x1="130" y1="45" x2="130" y2="6" stroke="#059669" stroke-width="2.4" marker-end="url(#arTriG)"/>
+          <text x="137" y="15" font-size="10" font-weight="bold" fill="#059669">F_A</text>
+          <line x1="130" y1="45" x2="130" y2="83" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arTri)"/>
+          <text x="95" y="76" font-size="10" font-weight="bold" fill="#1e40af">F_OA (ទាញ)</text>
+        </svg>`,
+        steps: [
+          `<strong>ក. កម្លាំងត្រង់កំពូល A៖</strong> បន្ទុកទាំងពីរនៅ <span class="math">B</span> និង <span class="math">C</span> ច្រានបន្ទុកនៅ <span class="math">A</span> ដោយកម្លាំងស្មើគ្នា៖<br><span class="math">F<sub>BA</sub> = F<sub>CA</sub> = F<sub>1</sub> = 9 × 10<sup>9</sup> · ${frac("(10<sup>−9</sup>)<sup>2</sup>", "(0.3)<sup>2</sup>")} = ${frac("9 × 10<sup>−9</sup>", "0.09")} = 10<sup>−7</sup> N</span>`,
+          `ដោយត្រីកោណសម័ង្ស មុំរវាង <span class="vec">F</span><sub>BA</sub> និង <span class="vec">F</span><sub>CA</sub> គឺ <span class="math">θ = 60°</span> ហើយ <span class="math">cos60° = ${frac("1", "2")}</span>៖<br><span class="math">F<sub>A</sub> = ${sqrt("F<sub>1</sub><sup>2</sup> + F<sub>1</sub><sup>2</sup> + 2F<sub>1</sub><sup>2</sup> · (1/2)")} = ${sqrt("3F<sub>1</sub><sup>2</sup>")} = F<sub>1</sub>${sqrt("3")} = ${sqrt("3")} × 10<sup>−7</sup> N ≈ 1.73 × 10<sup>−7</sup> N</span>`,
+          `<strong>ខ. កំណត់សញ្ញា និងតម្លៃ q' ត្រង់ផ្ចិត O៖</strong><br>• <strong>សញ្ញា៖</strong> ដោយ <span class="vec">F</span><sub>A</sub> មានទិសដៅចេញពីផ្ចិត <span class="math">O</span> នោះកម្លាំង <span class="vec">F</span><sub>OA</sub> ត្រូវ<strong>ទាញចូលទៅ <span class="math">O</span></strong> ⇒ <strong><span class="math">q' &lt; 0</span> (បន្ទុកអវិជ្ជមាន)</strong>។<br>• <strong>ចម្ងាយ OA៖</strong> កម្ពស់ត្រីកោណសម័ង្ស <span class="math">h = ${frac("a" + sqrt("3"), "2")}</span> ⇒ <span class="math">OA = ${frac("2", "3")}h = ${frac("a", sqrt("3"))}</span> ⇒ <span class="math">OA<sup>2</sup> = ${frac("a<sup>2</sup>", "3")}</span>`,
+          `• <strong>លក្ខខណ្ឌលំនឹង F<sub>OA</sub> = F<sub>A</sub>៖</strong> <span class="math">k · ${frac("|q'| · q", "a<sup>2</sup> / 3")} = ${sqrt("3")} · k · ${frac("q<sup>2</sup>", "a<sup>2</sup>")}</span> ⇒ <span class="math">3|q'| = ${sqrt("3")}q</span> ⇒ <span class="math">|q'| = ${frac(sqrt("3"), "3")}q = ${frac("1.732", "3")} × 10<sup>−9</sup> ≈ 5.77 × 10<sup>−10</sup> C</span>`
+        ],
+        answer: `ក. <span class="math font-bold">F<sub>A</sub> = ${sqrt("3")} × 10<sup>−7</sup> N ≈ 1.73 × 10<sup>−7</sup> N</span> &nbsp;|&nbsp; ខ. <span class="math font-bold">q' = −${frac(sqrt("3"), "3")} × 10<sup>−9</sup> C ≈ −5.77 × 10<sup>−10</sup> C</span>`
+      },
+      {
+        id: "ex12", page: "ទំព័រ ១៥", num: "លំហាត់ ៤.១ (ទំព័រ ១៥ #១)", level: "standard",
+        question: `កំណត់តម្លៃ និងទិសដៅនៃកម្លាំងអគ្គិសនីដែលមានអំពើលើអេឡិចត្រុងមួយដែលស្ថិតនៅក្នុងដែនអគ្គិសនីឯកសណ្ឋានមានតម្លៃ <span class="math font-bold">2460 N/C</span> នៅត្រង់ចំណុចនោះ ហើយមានទិសដៅទៅទិសខាងកើត។`,
+        steps: [
+          `<strong>បម្រាប់៖</strong> អេឡិចត្រុង <span class="math">q = −1.6 × 10<sup>−19</sup> C</span>, <span class="math">E = 2460 N/C</span> (ទិសខាងកើត)។`,
+          `<strong>តម្លៃកម្លាំង៖</strong> <span class="math">F = |q| · E = (1.6 × 10<sup>−19</sup>) × 2460 = 3936 × 10<sup>−19</sup> = 3.936 × 10<sup>−16</sup> N</span>`,
+          `<strong>ទិសដៅ៖</strong> ដោយអេឡិចត្រុងមានបន្ទុកអវិជ្ជមាន (<span class="math">q &lt; 0</span>) នោះ <span class="vec">F</span> មានទិសដៅ<strong>ផ្ទុយពី</strong> <span class="vec">E</span> ⇒ <strong>ទៅទិសខាងលិច</strong>។`
+        ],
+        answer: `កម្លាំងអគ្គិសនីមានតម្លៃ <span class="math font-bold">F = 3.936 × 10<sup>−16</sup> N</span> និងមានទិសដៅ<strong>ទៅទិសខាងលិច</strong>។`
+      },
+      {
+        id: "ex13", page: "ទំព័រ ១៦", num: "លំហាត់ ៤.២ (ទំព័រ ១៦ #១)", level: "standard",
+        question: `គេយកចំណុចបន្ទុកអគ្គិសនី <span class="math font-bold">q = 2 × 10<sup>−9</sup> C</span> ទៅដាក់នៅត្រង់កំពូល <span class="math font-bold">A</span> នៃត្រីកោណសម័ង្ស <span class="math font-bold">ABC</span> ដែលមានជ្រុង <span class="math font-bold">a = 30 cm</span>។ គណនាដែនអគ្គិសនីដែលកើតមាននៅត្រង់ចំណុចកណ្តាល <span class="math font-bold">M</span> នៃបាត <span class="math font-bold">BC</span>។`,
+        steps: [
+          `<strong>រកចម្ងាយ AM (កម្ពស់ត្រីកោណសម័ង្ស)៖</strong> ដោយ <span class="math">a = 30 cm = 0.3 m</span> និង <span class="math">BM = ${frac("a", "2")} = 0.15 m</span><br><span class="math">AM<sup>2</sup> = AB<sup>2</sup> − BM<sup>2</sup> = a<sup>2</sup> − ${frac("a<sup>2</sup>", "4")} = ${frac("3a<sup>2</sup>", "4")} = ${frac("3 × (0.3)<sup>2</sup>", "4")} = ${frac("0.27", "4")} = 0.0675 m<sup>2</sup></span>`,
+          `<strong>គណនាដែនអគ្គិសនី E ត្រង់ M៖</strong><br><span class="math">E = k · ${frac("|q|", "AM<sup>2</sup>")} = 9 × 10<sup>9</sup> · ${frac("2 × 10<sup>−9</sup>", "0.0675")} = ${frac("18", "0.0675")} ≈ 266.67 N/C</span>`,
+          `<strong>ទិសដៅ៖</strong> ដោយ <span class="math">q &gt; 0</span> នោះ <span class="vec">E</span> មានទិសដៅចាកផ្ចិត (ពី <span class="math">A</span> ឆ្ពោះទៅ <span class="math">M</span> កែងនឹងបាត <span class="math">BC</span>)។`
+        ],
+        answer: `ដែនអគ្គិសនីត្រង់ <span class="math">M</span> គឺ <span class="math font-bold">E ≈ 266.67 N/C</span> (ទិសដៅពី <span class="math">A</span> ទៅ <span class="math">M</span>)។`
+      },
+      {
+        id: "ex14", page: "ទំព័រ ១៧", num: "លំហាត់ ៤.៣ (ទំព័រ ១៧ #១)", level: "standard",
+        question: `ឧបមាថាបន្ទះលោហៈស្របគ្នាពីរត្រូវបានគេដាក់នៅចម្ងាយ <span class="math font-bold">0.50 cm</span> ពីគ្នា ហើយត្រូវបានគេភ្ជាប់ទៅនឹងជនិតា <span class="math font-bold">90 V</span>។ រកដែនអគ្គិសនីដែលកើតមាននៅចន្លោះបន្ទះលោហៈទាំងពីរនេះ។`,
+        steps: [
+          `<strong>បម្រាប់៖</strong> <span class="math">d = 0.50 cm = 0.50 × 10<sup>−2</sup> m = 5 × 10<sup>−3</sup> m</span>, <span class="math">V = 90 V</span>។`,
+          `<strong>រូបមន្ត៖</strong> <span class="math">E = ${frac("V", "d")}</span>`,
+          `<strong>ជំនួសលេខ៖</strong> <span class="math">E = ${frac("90", "5 × 10<sup>−3</sup>")} = 18 × 10<sup>3</sup> V/m = 18 000 V/m = 1.8 × 10<sup>4</sup> V/m</span>`
+        ],
+        answer: `ដែនអគ្គិសនីនៅចន្លោះបន្ទះទាំងពីរគឺ <span class="math font-bold">E = 18 000 V/m</span> (ឬ <span class="math font-bold">1.8 × 10<sup>4</sup> N/C</span>)។`
+      },
+      {
+        id: "ex15", page: "ទំព័រ ១៧", num: "លំហាត់ ៤.៤ (ទំព័រ ១៧ #២)", level: "standard",
+        question: `តង់ស្យុង <span class="math font-bold">150 V</span> ត្រូវបានគេភ្ជាប់ទៅនឹងបន្ទះលោហៈស្របគ្នាពីរ។ ប្រសិនបើបន្ទះទាំងពីរនេះបង្កើតបានដែនអគ្គិសនី <span class="math font-bold">5000 V/m</span> នៅចន្លោះបន្ទះទាំងពីរ គណនាចម្ងាយរវាងបន្ទះទាំងពីរនេះ។`,
+        steps: [
+          `<strong>រូបមន្ត៖</strong> <span class="math">E = ${frac("V", "d")}</span> ⇒ <span class="math">d = ${frac("V", "E")}</span>`,
+          `<strong>ជំនួសលេខ៖</strong> <span class="math">d = ${frac("150", "5000")} = ${frac("15", "500")} = ${frac("3", "100")} = 0.03 m = 3 cm</span>`
+        ],
+        answer: `ចម្ងាយរវាងបន្ទះលោហៈទាំងពីរគឺ <span class="math font-bold">d = 0.03 m = 3 cm</span>។`
+      },
+      {
+        id: "ex16", page: "ទំព័រ ១៨", num: "លំហាត់ ៥.១ (ទំព័រ ១៨ #១)", level: "hard",
+        question: `បន្ទុកបីត្រូវបានគេតម្រៀបគ្នាលើអ័ក្សអាប់ស៊ីសត្រង់ទីតាំង៖ <span class="math font-bold">q<sub>1</sub> = −4.0 nC</span> នៅ <span class="math font-bold">x = −0.50 m</span>, <span class="math font-bold">q<sub>2</sub> = 5.0 nC</span> នៅ <span class="math font-bold">x = 0</span>, និង <span class="math font-bold">q<sub>3</sub> = 3.0 nC</span> នៅ <span class="math font-bold">x = +0.80 m</span>។ ចូររកដែនអគ្គិសនីដែលបង្កើតដោយបន្ទុកទាំងបីត្រង់ចំណុច <span class="math font-bold">x = +2.0 m, y = 0</span>។`,
+        svg: `<svg viewBox="0 0 320 75" class="w-full max-w-md mx-auto bg-white rounded-xl border border-rose-200 my-2">
+          <line x1="15" y1="38" x2="305" y2="38" stroke="#64748b" stroke-width="1.5"/>
+          <circle cx="40" cy="38" r="6" fill="#2563eb"/><text x="40" y="23" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">q₁ = −4nC</text><text x="40" y="57" text-anchor="middle" font-size="9">−0.5m</text>
+          <circle cx="95" cy="38" r="6" fill="#ef4444"/><text x="95" y="23" text-anchor="middle" font-size="9" font-weight="bold" fill="#991b1b">q₂ = +5nC</text><text x="95" y="57" text-anchor="middle" font-size="9">0</text>
+          <circle cx="165" cy="38" r="6" fill="#ef4444"/><text x="165" y="23" text-anchor="middle" font-size="9" font-weight="bold" fill="#991b1b">q₃ = +3nC</text><text x="165" y="57" text-anchor="middle" font-size="9">+0.8m</text>
+          <circle cx="275" cy="38" r="5" fill="#059669"/><text x="275" y="23" text-anchor="middle" font-size="10" font-weight="bold" fill="#065f46">P (+2.0m)</text>
+          <text x="275" y="64" text-anchor="middle" font-size="9" fill="#0f766e">← E₁ | E₂, E₃ →</text>
+        </svg>`,
+        steps: [
+          `<strong>រកចម្ងាយពីបន្ទុកនីមួយៗទៅចំណុច P (x = +2.0 m)៖</strong><br>• <span class="math">r<sub>1</sub> = 2.0 − (−0.50) = 2.50 m</span><br>• <span class="math">r<sub>2</sub> = 2.0 − 0 = 2.00 m</span><br>• <span class="math">r<sub>3</sub> = 2.0 − 0.80 = 1.20 m</span>`,
+          `<strong>គណនាដែនអគ្គិសនីនីមួយៗ៖</strong><br>• <span class="math">E<sub>1</sub> = 9 × 10<sup>9</sup> · ${frac("4.0 × 10<sup>−9</sup>", "(2.50)<sup>2</sup>")} = ${frac("36", "6.25")} = 5.76 N/C</span> (ទិសដៅទៅឆ្វេង −x ព្រោះ <span class="math">q<sub>1</sub> &lt; 0</span> ចូលផ្ចិត)<br>• <span class="math">E<sub>2</sub> = 9 × 10<sup>9</sup> · ${frac("5.0 × 10<sup>−9</sup>", "(2.00)<sup>2</sup>")} = ${frac("45", "4")} = 11.25 N/C</span> (ទិសដៅទៅស្តាំ +x ព្រោះ <span class="math">q<sub>2</sub> &gt; 0</span> ចាកផ្ចិត)<br>• <span class="math">E<sub>3</sub> = 9 × 10<sup>9</sup> · ${frac("3.0 × 10<sup>−9</sup>", "(1.20)<sup>2</sup>")} = ${frac("27", "1.44")} = 18.75 N/C</span> (ទិសដៅទៅស្តាំ +x ព្រោះ <span class="math">q<sub>3</sub> &gt; 0</span> ចាកផ្ចិត)`,
+          `<strong>បូកវ៉ិចទ័រតាមអ័ក្ស Ox (យកទិសដៅទៅស្តាំ +x ជាវិជ្ជមាន)៖</strong><br><span class="math">E = −E<sub>1</sub> + E<sub>2</sub> + E<sub>3</sub> = −5.76 + 11.25 + 18.75 = +24.24 N/C</span>`
+        ],
+        answer: `ដែនអគ្គិសនីសរុបត្រង់ <span class="math">x = +2.0 m</span> គឺ <span class="math font-bold">E = 24.24 N/C</span> (មានទិសដៅតាមអ័ក្ស <span class="math">+x</span> ទៅស្តាំ)។`
+      },
+      {
+        id: "ex17", page: "ទំព័រ ១៩", num: "លំហាត់ ៦.១ (ទំព័រ ១៩ #១)", level: "hard",
+        question: `នៅក្នុងដែនអគ្គិសនីឯកសណ្ឋានដែលមានខ្សែដែនអគ្គិសនីដេក ហើយមានតម្លៃ <span class="math font-bold">E = 10<sup>5</sup> V/m</span> គេយកស្វ៊ែរលោហៈមួយដែលមានម៉ាស <span class="math font-bold">m = 3 g</span> ទៅព្យួរនៅក្នុងដែននោះ។ កាលណាគេផ្ទុកស្វ៊ែរនោះឲ្យមានបន្ទុក <span class="math font-bold">q = ${sqrt("3")} μC</span> វាផ្លាស់ទីហើយមានលំនឹងនៅពេលដែលខ្សែទ្រេតបានមុំ <span class="math font-bold">α</span>។ គណនាមុំ <span class="math font-bold">α</span> និងតំណឹងខ្សែ <span class="math font-bold">T</span> បើគេយក <span class="math font-bold">g = 10 m/s<sup>2</sup></span>។`,
+        svg: `<svg viewBox="0 0 240 155" class="w-full max-w-xs mx-auto bg-white rounded-xl border border-rose-200 my-2">
+          <defs><marker id="arP" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/></marker>
+          <marker id="arB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#2563eb"/></marker>
+          <marker id="arG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker></defs>
+          <line x1="60" y1="14" x2="140" y2="14" stroke="#334155" stroke-width="3"/>
+          <line x1="100" y1="14" x2="100" y2="120" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <line x1="100" y1="14" x2="152" y2="85" stroke="#0f172a" stroke-width="2"/>
+          <text x="108" y="54" font-size="11" font-weight="bold" fill="#7c3aed">α</text>
+          <circle cx="152" cy="85" r="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          <line x1="152" y1="85" x2="125" y2="48" stroke="#059669" stroke-width="2.4" marker-end="url(#arG)"/>
+          <text x="128" y="45" font-size="11" font-weight="bold" fill="#059669">T</text>
+          <line x1="152" y1="85" x2="215" y2="85" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arP)"/>
+          <text x="195" y="77" font-size="11" font-weight="bold" fill="#dc2626">F_e = |q|E</text>
+          <line x1="152" y1="85" x2="152" y2="140" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arB)"/>
+          <text x="160" y="138" font-size="11" font-weight="bold" fill="#2563eb">P = mg</text>
+        </svg>`,
+        steps: [
+          `<strong>បម្រាប់ & បំប្លែងខ្នាត៖</strong> <span class="math">E = 10<sup>5</sup> V/m</span>, <span class="math">m = 3 g = 3 × 10<sup>−3</sup> kg</span>, <span class="math">q = ${sqrt("3")} μC = ${sqrt("3")} × 10<sup>−6</sup> C</span>, <span class="math">g = 10 m/s<sup>2</sup></span>។`,
+          `<strong>គណនាទម្ងន់ P និងកម្លាំងអគ្គិសនី F<sub>e</sub>៖</strong><br>• <span class="math">P = m · g = (3 × 10<sup>−3</sup>) × 10 = 3 × 10<sup>−2</sup> N = 0.03 N</span><br>• <span class="math">F<sub>e</sub> = |q| · E = (${sqrt("3")} × 10<sup>−6</sup>) × 10<sup>5</sup> = ${sqrt("3")} × 10<sup>−1</sup> N ≈ 0.1732 N</span>`,
+          `<strong>លក្ខខណ្ឌលំនឹង៖</strong> <span class="vec">T</span> + <span class="vec">P</span> + <span class="vec">F</span><sub>e</sub> = <span class="vec">0</span>។ ចំណោលតាមអ័ក្ស៖ <span class="math">T sinα = F<sub>e</sub></span> និង <span class="math">T cosα = P</span>។`,
+          `<strong>រកមុំ α៖</strong> <span class="math">tanα = ${frac("F<sub>e</sub>", "P")} = ${frac(sqrt("3") + " × 10<sup>−1</sup>", "3 × 10<sup>−2</sup>")} = ${frac("10" + sqrt("3"), "3")} ≈ 5.7735</span> ⇒ <span class="math">α ≈ 80.17°</span>`,
+          `<strong>រកតំណឹងខ្សែ T៖</strong> <span class="math">T = ${sqrt("P<sup>2</sup> + F<sub>e</sub><sup>2</sup>")} = ${sqrt("(0.03)<sup>2</sup> + (0.1732)<sup>2</sup>")} = ${sqrt("0.0009 + 0.03")} = ${sqrt("0.0309")} ≈ 0.176 N</span>`
+        ],
+        answer: `មុំទ្រេតខ្សែ <span class="math font-bold">α ≈ 80.17°</span> និងតំណឹងខ្សែ <span class="math font-bold">T ≈ 0.176 N</span>។ <span class="text-xs block text-slate-600 mt-1">(ចំណាំ៖ ប្រសិនបើគ្រូកែប្រធានជា E = 10<sup>4</sup> V/m នោះ tanα = √3 / 3 ⇒ α = 30° និង T = 2√3 × 10<sup>−2</sup> N ≈ 0.0346 N)</span>`
+      }
+    ];
+
+    function buildExerciseCard(ex, prefix) {
+      const isHard = ex.level === "hard";
+      const badge = isHard
+        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">🔴 កម្រិតខ្ពស់</span>`
+        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">🟠 ធម្មតា</span>`;
+      const headerBg = isHard ? "bg-rose-50 border-rose-200" : "bg-amber-50/70 border-amber-200";
+      const stepsHtml = ex.steps.map((s, idx) => `
+        <div class="box-explain p-3 rounded-xl text-sm sm:text-base">
+          <span class="font-bold text-teal-800">ជំហានទី ${idx + 1}៖</span> ${s}
+        </div>
+      `).join("");
+
+      return `
+        <div class="ex-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden" data-level="${ex.level}">
+          <div class="${headerBg} border-b px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-sm sm:text-base">${ex.num}</span>
+              ${badge}
+            </div>
+            <span class="text-xs font-semibold text-slate-500">${ex.page}</span>
+          </div>
+          <div class="p-4 sm:p-5 space-y-3">
+            <div class="text-slate-900 font-semibold text-sm sm:text-base leading-relaxed">${ex.question}</div>
+            ${ex.svg ? ex.svg : ""}
+            <button type="button" class="toggle-sol-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition" data-target="${prefix}-${ex.id}">
+              👁️ បង្ហាញដំណោះស្រាយលម្អិត
+            </button>
+            <div id="${prefix}-${ex.id}" class="sol-body hidden space-y-2.5 pt-2">
+              ${stepsHtml}
+              <div class="box-answer p-3.5 rounded-xl text-emerald-950 text-sm sm:text-base">
+                <strong>✅ ចម្លើយ៖</strong> ${ex.answer}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExercises(filter = "all") {
+      const container = document.getElementById("exercises-container");
+      const filtered = filter === "all" ? exercises : exercises.filter(e => e.level === filter);
+      container.innerHTML = filtered.map(ex => buildExerciseCard(ex, "all")).join("");
+      attachSolutionToggles(container);
+    }
+
+    function renderHardExercises() {
+      const container = document.getElementById("hard-exercises-container");
+      const hards = exercises.filter(e => e.level === "hard");
+      container.innerHTML = hards.map(ex => buildExerciseCard(ex, "hard")).join("");
+      attachSolutionToggles(container);
+    }
+
+    function attachSolutionToggles(root) {
+      root.querySelectorAll(".toggle-sol-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.target);
+          const isHidden = target.classList.contains("hidden");
+          target.classList.toggle("hidden");
+          btn.textContent = isHidden ? "🙈 លាក់ដំណោះស្រាយ" : "👁️ បង្ហាញដំណោះស្រាយលម្អិត";
+        });
+      });
+    }
+
+    // ==================== 8-QUESTION QUIZ ====================
+    const quizData = [
+      {
+        q: "១. ពេលចង្កឹះកែវខាត់នឹងសំពត់សូត្រ តើចុងចង្កឹះកែវផ្ទុកបន្ទុកអ្វី?",
+        opts: ["បន្ទុកវិជ្ជមាន (+)", "បន្ទុកអវិជ្ជមាន (−)", "ណឺត (០)", "គ្មានបន្ទុក"],
+        ans: 0,
+        exp: "ទំព័រ ៦៖ ចុងចង្កឹះកែវខាត់នឹងសំពត់សូត្រផ្ទុកបន្ទុកវិជ្ជមាន (+)។"
+      },
+      {
+        q: "២. តើស្វ៊ែរលោហៈប៉ុនគ្នាពីរផ្ទុក +4 nC និង −2 nC ពេលប៉ះគ្នារួចដកចេញ មានបន្ទុកស្មើប៉ុន្មានក្នុងមួយស្វ៊ែរ?",
+        opts: ["+3 nC", "+2 nC", "+1 nC", "−1 nC"],
+        ans: 2,
+        exp: "q' = (4 + (−2)) / 2 = +1 nC ។"
+      },
+      {
+        q: "៣. ប្រសិនបើចម្ងាយរវាងបន្ទុកពីរថយចុះពាក់កណ្តាល (r' = r/2) តើកម្លាំងគូឡុំកើនឡើងប៉ុន្មានដង?",
+        opts: ["២ ដង", "៤ ដង", "៨ ដង", "ថយចុះ ៤ ដង"],
+        ans: 1,
+        exp: "F ច្រាសសមាមាត្រនឹង r² ដូច្នេះ (1/2)² = 1/4 ⇒ F កើន ៤ ដង។"
+      },
+      {
+        q: "៤. តើកម្លាំងអគ្គិសនីលើអេឡិចត្រុង (q < 0) ក្នុងដែន E ទៅទិសខាងកើត មានទិសដៅទៅណា?",
+        opts: ["ទិសខាងកើត", "ទិសខាងលិច", "ទិសខាងជើង", "ទិសខាងត្បូង"],
+        ans: 1,
+        exp: "ព្រោះ q < 0 នោះ F មានទិសដៅផ្ទុយពី E គឺទៅទិសខាងលិច។"
+      },
+      {
+        q: "៥. តើដែនអគ្គិសនីបង្កើតដោយចំណុចបន្ទុកអវិជ្ជមាន (q < 0) មានទិសដៅយ៉ាងដូចម្តេច?",
+        opts: ["ចាកផ្ចិត", "ចូលផ្ចិត", "កែងនឹងចម្ងាយ r", "ស្មើសូន្យ"],
+        ans: 1,
+        exp: "ទំព័រ ១៦៖ បើ q < 0 នោះដែន E មានទិសដៅចូលផ្ចិត។"
+      },
+      {
+        q: "៦. បន្ទះលោហៈស្របគ្នាពីរចម្ងាយ d = 2 cm ភ្ជាប់នឹងតង់ស្យុង V = 100 V។ តើដែន E ស្មើប៉ុន្មាន?",
+        opts: ["50 V/m", "200 V/m", "5000 V/m", "2000 V/m"],
+        ans: 2,
+        exp: "d = 0.02 m ⇒ E = V / d = 100 / 0.02 = 5000 V/m ។"
+      },
+      {
+        q: "៧. កម្លាំងពីរ F₁ = 3 N និង F₂ = 4 N មានទិសដៅកែងគ្នា។ តើកម្លាំងផ្គួប F ស្មើប៉ុន្មាន?",
+        opts: ["7 N", "1 N", "5 N", "12 N"],
+        ans: 2,
+        exp: "F = √(3² + 4²) = √25 = 5 N ។"
+      },
+      {
+        q: "៨. ឧបករណ៍សម្រាប់សង្កេតបន្ទុកអគ្គិសនីទាំងពីរប្រភេទ (ទំព័រ ១៩) មានឈ្មោះថាអ្វី?",
+        opts: ["អំពែម៉ែត្រ", "វ៉ុលម៉ែត្រ", "អេឡិចត្រូទស្សន៍", "កុងដង់សាទ័រ"],
+        ans: 2,
+        exp: "ទំព័រ ១៩៖ អេឡិចត្រូទស្សន៍ (Electroscope) ប្រើសន្លឹកមាស ឬអាលុយមីញ៉ូម។"
+      }
+    ];
+
+    let quizAnswered = {};
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = quizData.map((item, qIdx) => {
+        const chosen = quizAnswered[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "bg-slate-50 hover:bg-indigo-50 border-slate-200 text-slate-800";
+          if (chosen !== undefined) {
+            if (oIdx === item.ans) cls = "bg-emerald-100 border-emerald-500 text-emerald-950 font-bold";
+            else if (oIdx === chosen && chosen !== item.ans) cls = "bg-rose-100 border-rose-500 text-rose-950 font-bold";
+          }
+          return `<button type="button" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-xl border text-sm transition ${cls}" data-q="${qIdx}" data-o="${oIdx}">${opt}</button>`;
+        }).join("");
+
+        const feedback = chosen !== undefined
+          ? `<div class="text-xs sm:text-sm p-3 rounded-xl mt-2 ${chosen === item.ans ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-rose-50 text-rose-900 border border-rose-200'}">
+               <strong>${chosen === item.ans ? '✅ ត្រឹមត្រូវ!' : '❌ មិនទាន់ត្រូវទេ!'}</strong> ${item.exp}
+             </div>`
+          : "";
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+            <div class="font-bold text-slate-900 text-sm sm:text-base">${item.q}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+            ${feedback}
+          </div>
+        `;
+      }).join("");
+
+      const score = Object.entries(quizAnswered).filter(([qi, oi]) => quizData[qi].ans === oi).length;
+      document.getElementById("quiz-score").textContent = score;
+
+      container.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.dataset.q);
+          const oi = Number(btn.dataset.o);
+          if (quizAnswered[qi] !== undefined) return;
+          quizAnswered[qi] = oi;
+          renderQuiz();
+        });
+      });
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(b => {
+          b.classList.remove("active", "bg-blue-600", "text-white", "shadow-sm");
+          b.classList.add("bg-slate-100", "text-slate-700");
+        });
+        btn.classList.add("active", "bg-blue-600", "text-white", "shadow-sm");
+        btn.classList.remove("bg-slate-100", "text-slate-700");
+
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.getElementById("flashcard-inner").addEventListener("click", () => {
+      document.getElementById("flashcard-inner").classList.toggle("flipped");
+    });
+    document.getElementById("fc-flip").addEventListener("click", () => {
+      document.getElementById("flashcard-inner").classList.toggle("flipped");
+    });
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-next").addEventListener("click", () => {
+      fcIndex = (fcIndex + 1) % flashcards.length;
+      renderFlashcard();
+    });
+    document.getElementById("fc-master").addEventListener("click", () => {
+      if (fcMastered.has(fcIndex)) fcMastered.delete(fcIndex);
+      else fcMastered.add(fcIndex);
+      renderFlashcard();
+    });
+
+    document.querySelectorAll(".ex-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ex-filter").forEach(b => {
+          b.classList.remove("ring-2", "ring-offset-1", "ring-blue-600");
+        });
+        btn.classList.add("ring-2", "ring-offset-1", "ring-blue-600");
+        renderExercises(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("btn-expand-all").addEventListener("click", () => {
+      document.querySelectorAll("#exercises-container .sol-body").forEach(el => el.classList.remove("hidden"));
+      document.querySelectorAll("#exercises-container .toggle-sol-btn").forEach(b => b.textContent = "🙈 លាក់ដំណោះស្រាយ");
+    });
+    document.getElementById("btn-collapse-all").addEventListener("click", () => {
+      document.querySelectorAll("#exercises-container .sol-body").forEach(el => el.classList.add("hidden"));
+      document.querySelectorAll("#exercises-container .toggle-sol-btn").forEach(b => b.textContent = "👁️ បង្ហាញដំណោះស្រាយលម្អិត");
+    });
+
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      quizAnswered = {};
+      renderQuiz();
+    });
+
+    // All-device font size switcher (Phone / Tablet / Desktop)
+    function applyFontSize(size) {
+      const sizes = { sm: '14px', md: '16px', lg: '18.5px' };
+      document.documentElement.style.fontSize = sizes[size] || '16px';
+      ['sm', 'md', 'lg'].forEach(k => {
+        const b = document.getElementById('font-' + k);
+        if (!b) return;
+        if (k === size) {
+          b.className = 'px-2.5 py-1 rounded-lg bg-white text-indigo-900 font-bold min-h-0';
+        } else {
+          b.className = 'px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold min-h-0';
+        }
+      });
+      try { localStorage.setItem('phy11_font', size); } catch (e) {}
+    }
+    ['sm', 'md', 'lg'].forEach(k => {
+      const b = document.getElementById('font-' + k);
+      if (b) b.addEventListener('click', () => applyFontSize(k));
+    });
+    try {
+      const savedSize = localStorage.getItem('phy11_font');
+      if (savedSize) applyFontSize(savedSize);
+    } catch (e) {}
+
+    // ==================== 12 AMAZING PHYSICS FACTS ====================
+    const physicsFacts = [
+      {
+        cat: "charge", badge: "⚡ បន្ទុក & ផ្លេកបន្ទោរ", icon: "🌩️",
+        title: "១. ផ្លេកបន្ទោរក្តៅជាងផ្ទៃព្រះអាទិត្យ ៥ ដង!",
+        body: "ផ្លេកបន្ទោរកើតពីអគ្គិសនីកម្មដោយកកិតរវាងគ្រាប់ទឹកកកក្នុងពពក។ នៅពេលបន្ទុកអគ្គិសនីបាញ់ចុះដី វាកំដៅខ្យល់ដល់ប្រហែល 30,000°C — ក្តៅជាងផ្ទៃព្រះអាទិត្យ (ប្រហែល 5,500°C) ដល់ទៅ ៥ ដង!"
+      },
+      {
+        cat: "charge", badge: "⚡ បន្ទុក & ផ្លេកបន្ទោរ", icon: "⚛️",
+        title: "២. ប្រូតុងធ្ងន់ជាងអេឡិចត្រុង ១ ៨៣៦ ដង!",
+        body: "ប្រូតុងមានម៉ាស m_p = 1.67 × 10⁻²⁷ kg ឯអេឡិចត្រុងមានម៉ាសត្រឹមតែ 9.11 × 10⁻³¹ kg តែមានបន្ទុកស្មើគ្នាបេះបិទ (±1.6 × 10⁻¹⁹ C)។ ហេតុនេះទើបពេលកកិត មានតែអេឡិចត្រុងទេដែលផ្លាស់ទី!"
+      },
+      {
+        cat: "charge", badge: "⚡ បន្ទុក & ផ្លេកបន្ទោរ", icon: "⚖️",
+        title: "៣. រាងកាយមនុស្សមានបន្ទុកលាក់ទុករាប់ពាន់លានគូឡុំ!",
+        body: "អាតូមទាំងអស់ក្នុងរាងកាយយើងមានប្រូតុង និងអេឡិចត្រុងស្មើគ្នាបេះបិទ ទើបយើងណឺត។ បើអ្នកបាត់បង់អេឡិចត្រុងត្រឹមតែ 1% កម្លាំងច្រានអគ្គិសនីរវាងមនុស្សពីរនាក់នឹងខ្លាំងអាចលើកផែនដីទាំងមូលបាន!"
+      },
+      {
+        cat: "charge", badge: "⚡ បន្ទុក & ផ្លេកបន្ទោរ", icon: "💇",
+        title: "៤. ហេតុអ្វីសក់ឈរត្រង់ពេលប៉ះបាល់ Van de Graaff?",
+        body: "ពេលបន្ទុកអគ្គិសនីដូចគ្នាហូរចូលសរសៃសក់នីមួយៗ សរសៃសក់ទាំងអស់ផ្ទុកបន្ទុកដូចគ្នា រួចច្រានគ្នាចេញគ្រប់ទិសទី ធ្វើឲ្យសក់ឈរត្រង់ឡើងលើដូចផ្កា!"
+      },
+      {
+        cat: "field", badge: "🧲 កម្លាំងគូឡុំ & ដែន", icon: "🚗",
+        title: "៥. ១ គូឡុំ (1 C) ខ្លាំងស្មើទម្ងន់រថយន្ត ៩ សែនគ្រឿង!",
+        body: "តាមច្បាប់គូឡុំ បន្ទុក 1 C ពីរដាក់ចម្ងាយ 1 m ពីគ្នា ច្រានគ្នាដោយកម្លាំង 9 × 10⁹ N។ ហេតុនេះហើយទើបក្នុងពិសោធន៍ និងលំហាត់ប្រចាំថ្ងៃ បន្ទុកច្រើនមានខ្នាតតូចជា μC (10⁻⁶ C) ឬ nC (10⁻⁹ C)។"
+      },
+      {
+        cat: "field", badge: "🧲 កម្លាំងគូឡុំ & ដែន", icon: "🌌",
+        title: "៦. កម្លាំងគូឡុំខ្លាំងជាងទំនាញសកល 2.3 × 10³⁹ ដង!",
+        body: "ក្នុងអាតូមអ៊ីដ្រូសែន កម្លាំងទាញអគ្គិសនីរវាងប្រូតុង និងអេឡិចត្រុង ខ្លាំងលើសកម្លាំងទំនាញសកលរាប់លានលានលានដង។ ទំនាញផែនដីឈ្នះតែលើភពធំៗព្រោះភពមានបន្ទុកណឺត។"
+      },
+      {
+        cat: "field", badge: "🧲 កម្លាំងគូឡុំ & ដែន", icon: "💥",
+        title: "៧. ព្រំដែនផ្កាភ្លើងក្នុងខ្យល់គឺ 3 × 10⁶ V/m!",
+        body: "ធម្មតាខ្យល់ជាអ៊ីសូឡង់ តែពេលដែនអគ្គិសនីកើនដល់ប្រហែល 3,000,000 V/m វាអាចទាញអេឡិចត្រុងចេញពីម៉ូលេគុលខ្យល់ ធ្វើឲ្យខ្យល់ចម្លងភ្លើងហើយលេចចេញជាផ្កាភ្លើង!"
+      },
+      {
+        cat: "field", badge: "🧲 កម្លាំងគូឡុំ & ដែន", icon: "✈️",
+        title: "៨. ទ្រុងហ្វារ៉ាដេយ (Faraday Cage) ការពារអ្នកក្នុងរថយន្ត និងយន្តហោះ",
+        body: "នៅខាងក្នុងតួលោហៈបិទជិត ដែនអគ្គិសនីសរុបស្មើ ០ (E = 0)។ ទោះរន្ទះបាញ់ចំយន្តហោះ ឬរថយន្ត បន្ទុកអគ្គិសនីរត់តែលើផ្ទៃលោហៈខាងក្រៅ មិនចូលដល់អ្នកខាងក្នុងទេ!"
+      },
+      {
+        cat: "tech", badge: "🌍 ធម្មជាតិ & បច្ចេកវិទ្យា", icon: "🦈",
+        title: "៩. ត្រីឆ្លាមអាច «មើលឃើញ» ដែនអគ្គិសនីរបស់ចំណី!",
+        body: "ត្រីឆ្លាមមានសរីរាង្គពិសេស (Ampullae of Lorenzini) នៅច្រមុះ ដែលអាចចាប់សញ្ញាដែនអគ្គិសនីខ្សោយបំផុត (រហូតដល់ 5 nV/cm) បង្កើតដោយចង្វាក់បេះដូងត្រីដែលលាក់ខ្លួនក្រោមខ្សាច់!"
+      },
+      {
+        cat: "tech", badge: "🌍 ធម្មជាតិ & បច្ចេកវិទ្យា", icon: "⚡",
+        title: "១០. អន្ទង់អគ្គិសនី (Electric Eel) បង្កើតតង់ស្យុងរហូតដល់ 860 V!",
+        body: "អន្ទង់អគ្គិសនីនៅទន្លេអាម៉ាហ្សូន មានកោសិកាពិសេសរាប់ពាន់តម្រៀបជាស៊េរីដូចថ្មពិល អាចបញ្ចេញដែនអគ្គិសនីខ្លាំងរហូតដល់ 600–860 V ដើម្បីចាប់ចំណី និងការពារខ្លួន។"
+      },
+      {
+        cat: "tech", badge: "🌍 ធម្មជាតិ & បច្ចេកវិទ្យា", icon: "📱",
+        title: "១១. អេក្រង់ប៉ះទូរស័ព្ទ (Touchscreen) ដំណើរការដោយដែនអគ្គិសនី!",
+        body: "ក្រោមកញ្ចក់ស្មាតហ្វូនមានបណ្តាញដែនអគ្គិសនីដ៏ល្អិត។ ពេលម្រាមដៃអ្នកប៉ះអេក្រង់ រាងកាយអ្នកធ្វើឲ្យប្រែប្រួលដែនអគ្គិសនីត្រង់ចំណុចនោះ ហើយបន្ទះឈីបគណនាទីតាំង (x, y) ភ្លាមៗ!"
+      },
+      {
+        cat: "tech", badge: "🌍 ធម្មជាតិ & បច្ចេកវិទ្យា", icon: "🔬",
+        title: "១២. អេឡិចត្រូទស្សន៍ជួយរកឃើញកាំរស្មីកូស្មិក (រង្វាន់ណូបែល ១៩៣៦)!",
+        body: "នៅឆ្នាំ ១៩១២ អ្នកវិទ្យាសាស្ត្រ Victor Hess បានយកអេឡិចត្រូទស្សន៍ហោះឡើងលើមេឃ ហើយសង្កេតឃើញវាបាត់បង់បន្ទុកកាន់តែលឿននៅទីខ្ពស់ — នោះជាការរកឃើញកាំរស្មីកូស្មិកពីអវកាស!"
+      }
+    ];
+
+    let currentFactFilter = "all";
+    let randomFactIdx = 0;
+
+    function renderRandomFact() {
+      const f = physicsFacts[randomFactIdx];
+      document.getElementById("random-fact-title").textContent = `${f.icon} ${f.title}`;
+      document.getElementById("random-fact-body").textContent = f.body;
+    }
+
+    function renderFactsGrid(cat = "all") {
+      currentFactFilter = cat;
+      const grid = document.getElementById("facts-grid");
+      const items = cat === "all" ? physicsFacts : physicsFacts.filter(f => f.cat === cat);
+      grid.innerHTML = items.map(f => `
+        <article class="bg-white rounded-2xl shadow-sm border border-indigo-100 p-4 sm:p-5 flex flex-col justify-between gap-2 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-2xl">${f.icon}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">${f.badge}</span>
+            </div>
+            <h3 class="font-extrabold text-indigo-950 text-sm sm:text-base leading-snug">${f.title}</h3>
+            <p class="text-slate-700 text-sm sm:text-base mt-2 leading-relaxed">${f.body}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("btn-random-fact").addEventListener("click", () => {
+      let next = Math.floor(Math.random() * physicsFacts.length);
+      if (next === randomFactIdx) next = (next + 1) % physicsFacts.length;
+      randomFactIdx = next;
+      renderRandomFact();
+    });
+
+    document.querySelectorAll(".fact-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fact-filter").forEach(b => b.classList.remove("ring-2", "ring-offset-1", "ring-indigo-600"));
+        btn.classList.add("ring-2", "ring-offset-1", "ring-indigo-600");
+        renderFactsGrid(btn.dataset.fcat);
+      });
+    });
+
+    // Initial render
+    renderRandomFact();
+    renderFactsGrid("all");
+    renderFlashcard();
+    renderExercises("all");
+    renderHardExercises();
+    renderQuiz();
+  </script>
+</body>
+</html>
